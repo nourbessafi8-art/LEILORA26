@@ -1,0 +1,202 @@
+
+/* =================================
+   SHARED COMPONENTS
+================================= */
+
+/* SECTION HEADERS */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  color: var(--sapphire);
+  font-size: 28px;
+  font-weight: 800;
+  position: relative;
+}
+
+.section-title::after {
+  content: "✦";
+  color: var(--crimson);
+  font-size: 18px;
+  margin-left: 10px;
+}
+
+/* DECORATIVE LABELS */
+
+.decorative-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: var(--sand);
+  color: var(--sapphire);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* CARDS */
+
+.decorated-card {
+  position: relative;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid rgba(0, 15, 110, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.decorated-card::before {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  top: -38px;
+  right: -30px;
+  background: var(--sand);
+  opacity: 0.35;
+  border-radius: 50%;
+}
+
+.decorated-card:hover {
+  transform: translateY(-4px) rotate(-0.3deg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ICON CONTAINERS */
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--cerulean);
+  color: var(--sapphire);
+  font-size: 23px;
+}
+
+/* INPUTS */
+
+.styled-input,
+.styled-textarea,
+.styled-select {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--alabaster);
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.styled-input:focus,
+.styled-textarea:focus,
+.styled-select:focus {
+  border-color: var(--cerulean);
+  background: var(--white);
+}
+
+.styled-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* TAGS */
+
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(150, 195, 255, 0.25);
+  color: var(--sapphire);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* DIVIDERS */
+
+.decorative-divider {
+  width: 100%;
+  height: 2px;
+  margin: 20px 0;
+  background: repeating-linear-gradient(
+    to right,
+    var(--sand) 0 8px,
+    transparent 8px 15px
+  );
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .section-title {
+    font-size: 23px;
+  }
+
+  .decorated-card {
+    padding: 18px;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* PROFILE */
+
+.profile-page {
+  min-height: 100vh;
+  padding: 35px;
+}
+
+.profile-card {
+  max-width: 500px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--crimson);
+  font-size: 50px;
+  border: 5px dotted var(--cerulean);
+}
+
+.profile-card h2 {
+  color: var(--sapphire);
+  margin-bottom: 10px;
+}
+
+.profile-card p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}

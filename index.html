@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEILORA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --cream:#f4eadb;--paper:#fff9ef;--beige:#e6c598;--olive:#8e8958;--olive2:#697044;
+ --rose:#bd8178;--crimson:#850611;--burgundy:#61140e;--ink:#43251f;--muted:#92766a;
+ --blue:#96b8d5;--blue-deep:#496b8d;--gold:#c6a45c;--line:#8b50301e;--shadow:0 13px 35px #55301c16;
+}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:
+ radial-gradient(circle at 8% 4%,#d6c49a55,transparent 24%),
+ radial-gradient(circle at 93% 16%,#b8c9d655,transparent 25%),
+ linear-gradient(135deg,#efe0ca,#f8f0e4 48%,#e8d9c8);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:22px 26px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:var(--burgundy);color:#fff1df;font:26px 'Playfair Display';box-shadow:0 8px 18px #61140e30}
+.brand h1{font:600 23px 'Playfair Display';margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:13px;padding:10px 14px;background:#fff9efb8;color:var(--burgundy);font-weight:700}.pill:hover,.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+.sidebar{background:#fff8edb8;border:1px solid #fff9ef;border-radius:23px;padding:17px;height:max-content;position:sticky;top:16px;box-shadow:var(--shadow)}
+.side-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700;margin:8px 8px 12px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#6b5147;font-weight:600;display:flex;align-items:center;gap:10px}.nav button.active,.nav button:hover{background:#ead9bf;color:var(--burgundy)}
+.nav-icon{width:23px;text-align:center;font-size:17px}.side-note{margin-top:18px;border-radius:17px;padding:15px;background:linear-gradient(140deg,#e7d5b6,#c8c49c);font-size:12px;line-height:1.6;color:#514c32}.side-note strong{font:600 17px 'Playfair Display';display:block;margin-bottom:4px}
+main{min-width:0}.welcome{position:relative;overflow:hidden;border-radius:26px;padding:30px 34px;background:linear-gradient(110deg,#61140e,#850611 56%,#a76454);color:#fff3e4;box-shadow:var(--shadow);min-height:205px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.welcome:after{content:"✧  ❧  ✦";position:absolute;right:18px;bottom:-7px;color:#fff3e42b;font:54px 'Playfair Display';letter-spacing:9px}
+.welcome small{letter-spacing:2.4px;text-transform:uppercase;color:#e6c598;font-weight:700}.welcome h2{font:600 clamp(28px,4vw,43px) 'Playfair Display';margin:10px 0 7px}.welcome p{margin:0;color:#f1d9c7;line-height:1.6;max-width:580px;font-size:14px}
+.welcome-art{width:160px;height:145px;flex:none;border-radius:48% 52% 42% 58%;background:linear-gradient(145deg,#d9c18d,#a5a16e);display:grid;place-items:center;font-size:62px;transform:rotate(7deg);box-shadow:inset 0 0 0 9px #fff3e428,0 10px 28px #2a09093d}
+.date-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 13px}.date-title{font:600 22px 'Playfair Display'}.date-title span{color:var(--muted);font:500 12px 'DM Sans';margin-left:8px}
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat{padding:14px 16px;border-radius:16px;background:#fff9efc9;border:1px solid #fff;display:flex;align-items:center;gap:12px}.stat-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:19px}.stat strong{display:block;font-size:15px}.stat small{color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}.section-head h3{font:600 24px 'Playfair Display';margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{position:relative;min-height:190px;border-radius:19px;overflow:hidden;border:1px solid #fff9ef;background:#fff9ef;box-shadow:0 7px 20px #55301c0d;transition:.22s;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.tool-photo{height:112px;position:relative;background-size:cover;background-position:center}
+.tool-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2a160d60,transparent 65%)}
+.tool-badge{position:absolute;z-index:1;top:10px;left:10px;background:#fff5e6e8;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:700;color:var(--burgundy)}
+.tool-info{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.tool-info strong{font:600 17px 'Playfair Display'}.tool-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tool-arrow{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#f0e2cf;color:var(--burgundy);flex:none}
+.calendar-panel{background:#fff9efc9;border:1px solid white;border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.calendar-head strong{font:600 18px 'Playfair Display'}.cal-controls{display:flex;gap:6px}.cal-controls button{border:1px solid var(--line);background:#fff9ef;border-radius:9px;width:30px;height:30px;color:var(--burgundy)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day-name{font-size:10px;color:var(--muted);padding:5px 0}.day{border:0;background:transparent;border-radius:10px;min-height:33px;color:var(--ink);font-size:12px}.day:hover{background:#ead9bf}.day.today{background:var(--burgundy);color:#fff4e8;font-weight:700}.day.muted{color:#c2ad9b}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:15px;margin-top:20px}
+.inspiration{border-radius:20px;overflow:hidden;min-height:210px;position:relative;background:#78805a}
+.inspiration img{width:100%;height:100%;min-height:210px;object-fit:cover;display:block;filter:saturate(.82)}
+.inspiration:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#29130dbb,transparent 90%)}
+.inspiration-text{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff5e8;max-width:280px}.inspiration-text small{letter-spacing:2px;text-transform:uppercase;color:#ead2a8}.inspiration-text strong{font:600 24px 'Playfair Display';display:block;margin:5px 0}
+.calendar-side{display:flex;flex-direction:column;gap:12px}.mini-card{padding:16px;border-radius:18px;background:#dce2d0;border:1px solid #fff9ef}.mini-card.blue{background:#dce8f0}.mini-card strong{font:600 19px 'Playfair Display';display:block}.mini-card p{font-size:12px;line-height:1.5;color:#625e50;margin:6px 0 0}
+.modal-back{position:fixed;inset:0;background:#2b130fc9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}.modal{width:min(470px,100%);background:var(--paper);border-radius:22px;padding:24px;box-shadow:0 25px 70px #1c090966}.modal h3{font:600 24px 'Playfair Display';margin:0 0 6px}.modal p{color:var(--muted);font-size:12px}.modal label{display:flex;align-items:center;gap:9px;padding:9px 0;font-size:14px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+@media(max-width:1000px){.layout{grid-template-columns:210px minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.app{padding:15px 12px 35px}.layout{grid-template-columns:1fr}.sidebar{position:static;padding:12px}.nav{grid-template-columns:repeat(2,1fr)}.side-note{display:none}.welcome{padding:25px 22px}.welcome-art{width:85px;height:85px;font-size:36px}.quick-stats{grid-template-columns:1fr 1fr}.quick-stats .stat:last-child{display:none}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-photo{height:95px}.tool-card{min-height:165px}.tool-info strong{font-size:15px}}
+@media(max-width:420px){.tools{grid-template-columns:1fr 1fr;gap:9px}.tool-photo{height:82px}.tool-info{padding:10px}.tool-info strong{font-size:14px}.welcome-art{display:none}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">✦</div><div><h1>LEILORA</h1><p>A bright place for all your little worlds</p></div></div>
+ <div class="top-actions"><button class="pill" id="customizeBtn">✧ Customize</button><button class="pill" id="dateJump">◷ Today</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="side-label">Your space</div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-target="#top"><span class="nav-icon">⌂</span>Home</button>
+  <button data-href="trackers.html"><span class="nav-icon">◉</span>Trackers</button>
+  <button data-href="tasks.html"><span class="nav-icon">☷</span>To-do list</button>
+  <button data-href="my-eyes-only.html"><span class="nav-icon">✧</span>My Eyes Only</button>
+  <button data-href="puzzles/puzzles.html"><span class="nav-icon">▦</span>Puzzle World</button>
+  <button data-href="coloring.html"><span class="nav-icon">✿</span>Coloring</button>
+  <button data-href="settings.html"><span class="nav-icon">⚙</span>Settings</button>
+ </nav>
+ <div class="side-note"><strong>A little reminder</strong>Your space doesn't have to be perfect. Let it grow with you, one idea at a time. ❧</div>
+</aside>
+<main id="top">
+ <section class="welcome">
+  <div><small id="welcomeDate">A NEW LITTLE DAY</small><h2 id="greeting">Welcome to your universe.</h2><p>A cozy corner for ideas, plans, puzzles and all the little things that make your world yours.</p></div>
+  <div class="welcome-art">🍂✦</div>
+ </section>
+ <div class="date-row"><div class="date-title" id="todayLabel">Today <span>your day, your pace</span></div><div id="clock" style="font-size:12px;color:var(--muted)"></div></div>
+ <div class="quick-stats">
+  <div class="stat"><div class="stat-icon" style="background:#e7d7b7">✎</div><div><strong>Make something</strong><small>Write, draw or collect ideas</small></div></div>
+  <div class="stat"><div class="stat-icon" style="background:#dce4d2">🌿</div><div><strong>Grow a little</strong><small>Track your progress</small></div></div>
+  <div class="stat"><div class="stat-icon" style="background:#dce8f0">✦</div><div><strong>Take a pause</strong><small>Play and explore</small></div></div>
+ </div>
+ <div class="section-head"><div><h3>Your little worlds</h3><p>Everything you need, gathered in one place.</p></div><button class="pill" id="manageBtn">Manage sections</button></div>
+ <div class="tools" id="toolGrid">
+  <a class="tool-card" data-section="trackers" href="trackers.html"><div class="tool-photo" style="background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=82')"><span class="tool-badge">GROW & REFLECT</span></div><div class="tool-info"><div><strong>Trackers</strong><small>Habits · Mood · Money · More</small></div><span class="tool-arrow">↗</span></div></a>
+  <a class="tool-card" data-section="tasks" href="tasks.html"><div class="tool-photo" style="background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=82')"><span class="tool-badge">PLAN YOUR DAYS</span></div><div class="tool-info"><div><strong>To-do list</strong><small>Tasks, plans and little goals</small></div><span class="tool-arrow">↗</span></div></a>
+  <a class="tool-card" data-section="private" href="my-eyes-only.html"><div class="tool-photo" style="background-image:url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=82')"><span class="tool-badge">JUST FOR YOU</span></div><div class="tool-info"><div><strong>My Eyes Only</strong><small>Private notebooks and memories</small></div><span class="tool-arrow">↗</span></div></a>
+  <a class="tool-card" data-section="puzzles" href="puzzles/puzzles.html"><div class="tool-photo" style="background-image:url('https://images.unsplash.com/photo-1606503153255-59d8b8b821a4?auto=format&fit=crop&w=900&q=82')"><span class="tool-badge">PLAY & THINK</span></div><div class="tool-info"><div><strong>Puzzle World</strong><small>Sudoku · Word search · Jigsaw</small></div><span class="tool-arrow">↗</span></div></a>
+  <a class="tool-card" data-section="coloring" href="coloring.html"><div class="tool-photo" style="background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=82')"><span class="tool-badge">COLOR YOUR MOOD</span></div><div class="tool-info"><div><strong>Coloring</strong><small>Draw, color and create</small></div><span class="tool-arrow">↗</span></div></a>
+ </div>
+ <div class="lower-grid">
+  <section class="calendar-panel">
+   <div class="calendar-head"><strong id="monthName">Month Year</strong><div class="cal-controls"><button id="prevMonth">‹</button><button id="nextMonth">›</button></div></div>
+   <div class="calendar-grid" id="calendar"></div>
+  </section>
+  <div class="calendar-side">
+   <section class="inspiration"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Golden autumn landscape"><div class="inspiration-text"><small>A LITTLE INSPIRATION</small><strong>Collect moments, not just plans.</strong></div></section>
+   <div class="mini-card"><strong>Make room for wonder ✧</strong><p>Explore a puzzle, save a thought, or try a new color. Your universe is yours to shape.</p></div>
+  </div>
+ </div>
+</main>
+</div>
+</div>
+<div class="modal-back" id="manageModal"><div class="modal"><h3>Choose your sections</h3><p>Hide sections you don't want on your home page. You can bring them back anytime.</p><div id="sectionChecks"></div><div class="modal-actions"><button class="pill" id="cancelManage">Cancel</button><button class="pill" id="saveManage" style="background:var(--burgundy);color:white">Save choices</button></div></div></div>
+<script>
+const sections=[
+ {id:'trackers',name:'Trackers'},{id:'tasks',name:'To-do list'},{id:'private',name:'My Eyes Only'},{id:'puzzles',name:'Puzzle World'},{id:'coloring',name:'Coloring'}
+];
+const KEY='littleUniverseDashboard_v1';
+let prefs={hidden:[]},viewDate=new Date();
+try{prefs={...prefs,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const $=id=>document.getElementById(id);
+function renderCalendar(){
+ const y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
+ $('monthName').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let out=names.map(n=>`<div class="day-name">${n}</div>`).join('');
+ for(let i=0;i<first.getDay();i++)out+=`<div class="day muted">${new Date(y,m,0).getDate()-first.getDay()+i+1}</div>`;
+ const now=new Date();for(let d=1;d<=last.getDate();d++){const today=d===now.getDate()&&m===now.getMonth()&&y===now.getFullYear();out+=`<button class="day ${today?'today':''}" title="${d}">${d}</button>`}
+ const used=first.getDay()+last.getDate();for(let i=used;i%7!==0;i++)out+=`<div class="day muted">${i-used+1}</div>`;
+ $('calendar').innerHTML=out;
+}
+function updateDate(){
+ const now=new Date(),hour=now.getHours();$('greeting').textContent=hour<12?'Good morning, welcome in.':hour<18?'Good afternoon, welcome back.':'Good evening, make yourself at home.';
+ $('welcomeDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+ $('todayLabel').innerHTML=`${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} <span>your day, your pace</span>`;
+ $('clock').textContent=now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+}
+function applyPrefs(){document.querySelectorAll('.tool-card').forEach(card=>card.style.display=prefs.hidden.includes(card.dataset.section)?'none':'flex');document.querySelectorAll('#sideNav [data-href]').forEach(btn=>{const map={'trackers':'trackers','tasks':'tasks','private':'private','puzzles':'puzzles','coloring':'coloring'};const section=btn.dataset.section||'';btn.style.display=section && prefs.hidden.includes(map[section]||section)?'none':''})}
+$('manageBtn').onclick=$('customizeBtn').onclick=()=>{const host=$('sectionChecks');host.innerHTML='';sections.forEach(s=>{const label=document.createElement('label');label.innerHTML=`<input type="checkbox" value="${s.id}" ${!prefs.hidden.includes(s.id)?'checked':''}> ${s.name}`;host.appendChild(label)});$('manageModal').classList.add('show')};
+$('cancelManage').onclick=()=>$('manageModal').classList.remove('show');
+$('saveManage').onclick=()=>{prefs.hidden=Array.from($('sectionChecks').querySelectorAll('input:not(:checked)')).map(x=>x.value);localStorage.setItem(KEY,JSON.stringify(prefs));applyPrefs();$('manageModal').classList.remove('show')};
+$('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+$('dateJump').onclick=()=>{viewDate=new Date();renderCalendar();updateDate()};
+$('sideNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.href)location.href=b.dataset.href;else{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}});
+$('manageModal').addEventListener('click',e=>{if(e.target===$('manageModal'))$('manageModal').classList.remove('show')});
+renderCalendar();updateDate();applyPrefs();setInterval(updateDate,30000);
+</script>
+<script src="global-settings.js"></script>
+</body></html>

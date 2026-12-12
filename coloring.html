@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coloring Corner — Little Creative Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--crimson:#960F0F;--sand:#E6C873;--alabaster:#F5F5EB;--blue:#96C3FF;--sapphire:#000F6E;--ink:#25264a;--muted:#77758a;--paper:#fffdf5;--line:#e8e0cb;--shadow:0 14px 35px rgba(30,25,60,.10)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 12% 12%,rgba(150,15,15,.07) 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 90% 8%,rgba(0,15,110,.07) 0 2px,transparent 3px) 0 0/27px 27px,#f1eee3}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1300px;margin:auto;padding:26px 23px 55px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:16px;background:var(--crimson);color:white;display:grid;place-items:center;font-size:25px;box-shadow:4px 4px 0 var(--sand);transform:rotate(-5deg)}
+.brand-name{font:800 22px 'Playfair Display',serif}.brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}.soft-btn{border:1px solid var(--line);background:var(--paper);color:var(--sapphire);padding:10px 14px;border-radius:12px;font-weight:800;font-size:12px}
+.hero{position:relative;overflow:hidden;background:var(--sapphire);color:white;border-radius:27px;padding:30px 35px;margin-bottom:20px;box-shadow:var(--shadow)}
+.hero:after{content:"✿";position:absolute;right:7%;top:7px;color:var(--sand);font-size:85px;transform:rotate(15deg);opacity:.9}
+.tag{display:inline-block;background:var(--sand);color:#4d3710;padding:6px 11px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:1.4px;transform:rotate(-2deg)}
+.hero h1{font:800 clamp(30px,5vw,45px)/1.1 'Playfair Display',serif;margin:15px 0 7px}.hero p{margin:0;color:#dce5ff;max-width:580px;font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tab{border:1px solid var(--line);background:var(--paper);color:#626075;padding:11px 16px;border-radius:12px;font-weight:800;font-size:12px}.tab.active{background:#e7edff;color:var(--sapphire);border-color:#c7d5fa}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h2{font:700 23px 'Playfair Display',serif;color:var(--sapphire);margin:0}.panel-head p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.art-card{border:1px solid var(--line);border-radius:17px;background:#fffefa;padding:10px;text-align:left;transition:.18s;position:relative}
+.art-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px #25264a12;border-color:#d4c18a}
+.art-thumb{height:145px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px dashed #e6dfce}
+.art-thumb svg{width:100%;height:100%;padding:8px}
+.art-name{font-weight:800;font-size:13px;margin:9px 2px 2px}.art-kind{font-size:10px;color:var(--muted);margin:0 2px}
+.side-title{font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:2px 0 11px}
+.upload-card{background:#fff1e7;border:1px dashed #dfb28e;border-radius:16px;padding:15px;margin-bottom:17px}
+.upload-card strong{display:block;color:#8d3d31;font:700 17px 'Playfair Display',serif;margin-bottom:5px}
+.upload-card p{font-size:11px;line-height:1.5;color:#855c52;margin:0 0 12px}
+.primary{border:0;background:var(--crimson);color:white;border-radius:11px;padding:11px 14px;font-weight:800;font-size:12px;box-shadow:3px 3px 0 var(--sand)}
+.upload-input{display:none}
+.tip{background:#edf2ff;border-radius:14px;padding:13px;color:#364879;font-size:11px;line-height:1.6}
+.tip b{display:block;margin-bottom:4px}
+.editor{display:none}.editor.show{display:block}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.editor-title{font:700 21px 'Playfair Display',serif;color:var(--sapphire)}
+.editor-tools{display:flex;gap:7px;flex-wrap:wrap}
+.tool-btn{border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:800;color:#55536a}
+.tool-btn.active{background:#e7edff;border-color:#b9cafa;color:var(--sapphire)}
+.canvas-shell{background:#e9e5d9;border:1px dashed #c9bea5;border-radius:17px;padding:13px;display:grid;place-items:center;min-height:300px;overflow:hidden}
+.canvas-stack{position:relative;width:min(100%,760px);aspect-ratio:4/3;background:white;box-shadow:0 5px 18px #25264a1a;touch-action:none}
+.canvas-stack canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#paintCanvas{cursor:crosshair}
+.palette-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.palette-label{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--muted);margin-right:2px}
+.swatch{width:27px;height:27px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d8d2c3;cursor:pointer}
+.swatch.active{box-shadow:0 0 0 2px var(--sapphire);transform:scale(1.08)}
+.custom-color{width:33px;height:33px;border:0;padding:0;background:transparent;border-radius:50%;overflow:hidden}
+.range-row{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:11px;color:var(--muted);font-weight:700}.range-row input{flex:1;accent-color:var(--crimson)}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.secondary{border:1px solid var(--line);background:#fffefa;color:var(--sapphire);border-radius:11px;padding:10px 13px;font-size:11px;font-weight:800}
+.empty-preview{font-size:12px;color:var(--muted);text-align:center;padding:35px}
+.notice{font-size:10px;color:var(--muted);line-height:1.5;margin-top:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){.app{padding:15px 11px 35px}.hero{padding:25px 22px}.hero:after{font-size:55px;right:4%}.panel{padding:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.art-thumb{height:125px}.canvas-shell{min-height:220px;padding:7px}.topbar{align-items:flex-start}.brand-name{font-size:19px}.soft-btn{font-size:10px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brand-mark">✿</div><div><div class="brand-name">Coloring Corner</div><div class="brand-sub">your little creative space</div></div></div>
+  <div class="top-actions"><a class="soft-btn" id="homeLink" href="index.html" style="text-decoration:none">⌂ Home</a><button class="soft-btn" id="backGallery" style="display:none">← Gallery</button><button class="soft-btn" id="newBlank">＋ Blank page</button></div>
+ </header>
+ <section class="hero"><span class="tag">A LITTLE PAUSE FOR CREATIVITY</span><h1>Make the world<br>a little more colorful.</h1><p>Choose a page, pick your favorite colors, and let your imagination take the lead. You can even turn one of your own photos into a coloring page.</p></section>
+ <div class="tabs"><button class="tab active" data-view="gallery">✿ Coloring pages</button><button class="tab" data-view="editor">✎ My coloring desk</button></div>
+ <div class="layout">
+  <main class="panel">
+   <section id="galleryView">
+    <div class="panel-head"><div><h2>Choose your page</h2><p>A tiny collection waiting for your colors.</p></div></div>
+    <div class="gallery" id="gallery"></div>
+   </section>
+   <section class="editor" id="editorView">
+    <div class="editor-head"><div class="editor-title" id="artTitle">My coloring page</div><div class="editor-tools">
+     <button class="tool-btn active" id="brushTool">✎ Brush</button><button class="tool-btn" id="eraserTool">◇ Eraser</button><button class="tool-btn" id="undoBtn">↶ Undo</button>
+    </div></div>
+    <div class="canvas-shell"><div class="canvas-stack" id="canvasStack"><canvas id="lineCanvas" width="1000" height="750"></canvas><canvas id="paintCanvas" width="1000" height="750"></canvas></div></div>
+    <div class="palette-row" id="palette"><span class="palette-label">YOUR PALETTE</span></div>
+    <div class="range-row"><span>Brush size</span><input type="range" id="brushSize" min="3" max="55" value="18"><span id="brushValue">18 px</span></div>
+    <div class="editor-actions"><button class="primary" id="saveImage">↓ Save my artwork</button><button class="secondary" id="clearPaint">Clear colors</button><button class="secondary" id="resetPage">Reset page</button></div>
+    <div class="notice">Choose a color and start brushing inside any closed space. The coloring area is detected automatically, and your strokes stay within its borders. Start a new stroke in another space to color it.</div>
+   </section>
+  </main>
+  <aside class="panel">
+   <div class="side-title">Make it yours</div>
+   <div class="upload-card"><strong>Turn your photo into art</strong><p>Choose a photo from your device. We will create a simple black-and-white outline page that you can color.</p><button class="primary" id="uploadButton">Upload a photo ↗</button><input class="upload-input" type="file" id="photoInput" accept="image/*"></div>
+   <div class="side-title">A little tip</div>
+   <div class="tip"><b>✦ Your colors, your rules</b>There is no wrong way to color. Try unexpected combinations and make every page your own.</div>
+   <p class="notice">Photo conversion happens inside your browser. Your selected photo is not uploaded to a server.</p>
+  </aside>
+ </div>
+</div>
+<script>
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const NS='http://www.w3.org/2000/svg';
+ const templates=[
+  {id:'flower',name:'Happy flowers',kind:'Garden collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g fill="white" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M250 180 Q245 255 250 335 M250 260 Q190 220 165 260 Q210 300 250 275 M250 290 Q310 240 340 280 Q305 320 250 310"/><circle cx="250" cy="115" r="31"/><g transform="translate(250 115)"><ellipse cy="-61" rx="28" ry="43"/><ellipse cy="61" rx="28" ry="43"/><ellipse cx="-61" rx="43" ry="28"/><ellipse cx="61" rx="43" ry="28"/><ellipse cx="-43" cy="-43" rx="27" ry="39" transform="rotate(-45 -43 -43)"/><ellipse cx="43" cy="-43" rx="27" ry="39" transform="rotate(45 43 -43)"/><ellipse cx="-43" cy="43" rx="27" ry="39" transform="rotate(45 -43 43)"/><ellipse cx="43" cy="43" rx="27" ry="39" transform="rotate(-45 43 43)"/></g><path d="M55 335 Q250 315 445 335 M75 350 Q250 330 425 350"/></g></svg>`},
+  {id:'butterfly',name:'Butterfly garden',kind:'Nature collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round"><path d="M247 170 C190 40 55 50 75 165 C85 220 170 225 235 190 C170 220 155 310 220 315 C260 320 260 240 252 190 C280 245 330 320 385 280 C435 245 365 185 270 175 C365 195 440 165 425 100 C405 25 300 55 255 155 Z"/><path d="M250 155 Q230 110 200 100 M255 155 Q285 105 315 100"/><ellipse cx="250" cy="195" rx="15" ry="62"/><path d="M245 245 L230 285 M255 245 L270 285"/><circle cx="140" cy="145" r="22"/><circle cx="350" cy="140" r="24"/><circle cx="210" cy="270" r="17"/><circle cx="365" cy="245" r="18"/></g><g fill="none" stroke="#171717" stroke-width="4"><path d="M50 340 Q250 320 450 340"/><path d="M95 330 q-5 -30 12 -42 q16 20 7 40 M395 330 q0 -28 18 -38 q12 20 2 40"/></g></svg>`},
+  {id:'house',name:'Cozy little house',kind:'Cozy collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M85 180 L250 45 L415 180 V335 H85 Z"/><path d="M205 335 V235 Q250 195 295 235 V335"/><rect x="115" y="205" width="65" height="65" rx="4"/><path d="M147 205 V270 M115 237 H180"/><rect x="320" y="205" width="65" height="65" rx="4"/><path d="M352 205 V270 M320 237 H385"/><path d="M330 115 V55 H375 V150"/><path d="M55 335 Q250 320 445 335"/><circle cx="100" cy="95" r="24"/><path d="M100 60 V45 M65 95 H50 M135 95 H150 M75 70 L64 59 M125 70 L136 59"/></g></svg>`},
+  {id:'cat',name:'Sleepy cat',kind:'Cute collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 300 Q90 220 125 155 L115 65 L195 115 Q250 90 305 115 L385 65 L375 160 Q410 245 365 300 Q300 350 190 330 Z"/><path d="M190 210 Q205 230 220 210 M280 210 Q295 230 310 210"/><path d="M240 245 Q250 255 260 245 M250 255 Q235 275 220 260 M250 255 Q265 275 280 260"/><path d="M170 250 L75 235 M170 270 L75 280 M330 250 L425 235 M330 270 L425 280"/><path d="M205 315 Q250 285 295 315"/><path d="M90 325 Q50 290 85 260"/></g><g fill="none" stroke="#171717" stroke-width="4"><path d="M65 80 l-18 -20 M420 85 l20 -20 M250 35 v-22 M45 180 l-22 -5 M455 180 l22 -5"/></g></svg>`},
+  {id:'mushroom',name:'Mushroom cottage',kind:'Woodland collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g fill="white" stroke="#171717" stroke-width="5" stroke-linejoin="round"><path d="M95 190 Q100 65 250 55 Q400 65 405 190 Z"/><path d="M175 185 V330 Q250 350 325 330 V185"/><path d="M225 330 V250 Q250 220 275 250 V330"/><circle cx="170" cy="135" r="18"/><circle cx="250" cy="100" r="20"/><circle cx="330" cy="140" r="17"/><rect x="130" y="220" width="55" height="55" rx="25"/><path d="M157 220 V275 M130 247 H185"/><path d="M50 335 Q250 315 450 335"/></g><g fill="none" stroke="#171717" stroke-width="4"><path d="M65 335 q-5 -35 15 -45 q18 20 10 42 M390 335 q-3 -30 17 -42 q15 18 8 42"/></g></svg>`},
+  {id:'mandala',name:'Flower mandala',kind:'Pattern collection',svg:`<svg xmlns="${NS}" viewBox="0 0 500 375"><g transform="translate(250 187)" fill="white" stroke="#171717" stroke-width="4"><circle r="145"/><circle r="115"/><circle r="80"/><circle r="38"/><g id="petals"><ellipse cy="-94" rx="23" ry="55"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(30)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(60)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(90)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(120)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(150)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(180)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(210)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(240)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(270)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(300)"/><ellipse cy="-94" rx="23" ry="55" transform="rotate(330)"/></g><circle r="17"/></g></svg>`}
+ ];
+ const gallery=$('gallery'),line=$('lineCanvas'),paint=$('paintCanvas'),lctx=line.getContext('2d'),pctx=paint.getContext('2d');
+ let currentTemplate=null,currentColor='#960F0F',tool='brush',drawing=false,lastPoint=null,history=[],originalImage=null;
+ let regionMask=null,strokeCanvas=document.createElement('canvas'),strokeCtx=strokeCanvas.getContext('2d');
+ strokeCanvas.width=paint.width;strokeCanvas.height=paint.height;
+ const colors=['#960F0F','#E6C873','#F5F5EB','#96C3FF','#000F6E','#F08A76','#F2B6D0','#7E9D69','#8A5A44','#222222','#FFFFFF','#B9A0D9'];
+ function svgToImage(svg,callback){
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{callback(img);URL.revokeObjectURL(url)};
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('Could not load this coloring page.')};
+  img.src=url;
+ }
+ function drawTemplate(item){
+  currentTemplate=item;originalImage=null;regionMask=null;
+  svgToImage(item.svg,img=>{
+   lctx.fillStyle='#fff';lctx.fillRect(0,0,1000,750);
+   const scale=Math.min(920/img.width,670/img.height),w=img.width*scale,h=img.height*scale;
+   lctx.drawImage(img,(1000-w)/2,(750-h)/2,w,h);
+   pctx.clearRect(0,0,1000,750);history=[];setTitle(item.name);showEditor();
+  });
+ }
+ function setTitle(s){$('artTitle').textContent=s}
+ function showEditor(){
+  $('galleryView').style.display='none';$('editorView').classList.add('show');$('backGallery').style.display='inline-block';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='editor'));
+ }
+ function showGallery(){
+  $('galleryView').style.display='block';$('editorView').classList.remove('show');$('backGallery').style.display='none';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='gallery'));
+ }
+ function renderGallery(){
+  gallery.innerHTML=templates.map(t=>`<button class="art-card" data-template="${t.id}"><div class="art-thumb">${t.svg}</div><div class="art-name">${t.name}</div><div class="art-kind">${t.kind}</div></button>`).join('');
+ }
+ renderGallery();
+ gallery.addEventListener('click',e=>{
+  const card=e.target.closest('[data-template]');if(!card)return;
+  const item=templates.find(t=>t.id===card.dataset.template);if(item)drawTemplate(item);
+ });
+ function buildPalette(){
+  const root=$('palette');
+  colors.forEach(c=>{
+   const b=document.createElement('button');b.className='swatch';b.style.background=c;b.title=c;b.setAttribute('aria-label','Choose '+c);
+   b.addEventListener('click',()=>chooseColor(c,b));root.appendChild(b);
+  });
+  const picker=document.createElement('input');picker.type='color';picker.className='custom-color';picker.title='Choose a custom color';picker.value=currentColor;picker.addEventListener('input',()=>chooseColor(picker.value,null));
+  root.appendChild(picker);
+  chooseColor(currentColor,root.querySelector('.swatch'));
+ }
+ function chooseColor(c,el){
+  currentColor=c;document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));if(el)el.classList.add('active');
+  const picker=$('palette').querySelector('input[type=color]');if(picker)picker.value=c;
+ }
+ buildPalette();
+ function pointFromEvent(e){
+  const r=paint.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*paint.width/r.width,y:(e.clientY-r.top)*paint.height/r.height};
+ }
+ function saveHistory(){
+  if(history.length>=25)history.shift();
+  history.push(pctx.getImageData(0,0,paint.width,paint.height));
+ }
+ function selectClosedArea(point){
+  const w=line.width,h=line.height,total=w*h;
+  const image=lctx.getImageData(0,0,w,h).data;
+  const visited=new Uint8Array(total),queue=new Int32Array(total);
+  const mask=document.createElement('canvas');mask.width=w;mask.height=h;
+  const mctx=mask.getContext('2d'),out=mctx.createImageData(w,h);
+  const lum=i=>{const k=i*4;return image[k]*.299+image[k+1]*.587+image[k+2]*.114;};
+  let sx=Math.max(0,Math.min(w-1,Math.round(point.x))),sy=Math.max(0,Math.min(h-1,Math.round(point.y)));
+  let seed=sy*w+sx;
+  if(lum(seed)<175){
+   let found=-1;
+   for(let r=1;r<=12&&found<0;r++){
+    for(let dy=-r;dy<=r&&found<0;dy++)for(let dx=-r;dx<=r;dx++){
+     if(Math.abs(dx)!==r&&Math.abs(dy)!==r)continue;
+     const x=sx+dx,y=sy+dy;if(x<0||x>=w||y<0||y>=h)continue;
+     const n=y*w+x;if(lum(n)>=175){found=n;break;}
+    }
+   }
+   if(found<0){showToast('Click inside a white closed space.');return null;}seed=found;
+  }
+  let head=0,tail=0;queue[tail++]=seed;visited[seed]=1;
+  while(head<tail){
+   const i=queue[head++],x=i%w,y=(i/w)|0,k=i*4;
+   out.data[k]=150;out.data[k+1]=15;out.data[k+2]=15;out.data[k+3]=255;
+   if(x>0){const n=i-1;if(!visited[n]&&lum(n)>=175){visited[n]=1;queue[tail++]=n;}}
+   if(x<w-1){const n=i+1;if(!visited[n]&&lum(n)>=175){visited[n]=1;queue[tail++]=n;}}
+   if(y>0){const n=i-w;if(!visited[n]&&lum(n)>=175){visited[n]=1;queue[tail++]=n;}}
+   if(y<h-1){const n=i+w;if(!visited[n]&&lum(n)>=175){visited[n]=1;queue[tail++]=n;}}
+  }
+  if(tail<8){showToast('No closed area found. Try clicking farther inside.');return null;}
+  mctx.putImageData(out,0,0);return mask;
+ }
+
+ function startDraw(e){
+  if(!currentTemplate)return;
+  const point=pointFromEvent(e);
+
+  // Detect the enclosed region automatically from the brush's starting point.
+  if(currentTemplate.id==='blank'){
+   regionMask=document.createElement('canvas');regionMask.width=paint.width;regionMask.height=paint.height;
+   const fullCtx=regionMask.getContext('2d');fullCtx.fillStyle='#000';fullCtx.fillRect(0,0,paint.width,paint.height);
+  }else{
+   regionMask=selectClosedArea(point);
+   if(!regionMask)return;
+  }
+
+  drawing=true;paint.setPointerCapture?.(e.pointerId);saveHistory();lastPoint=point;
+  // Reset the temporary layer before every new brush stroke.
+  strokeCtx.globalCompositeOperation='source-over';
+  strokeCtx.clearRect(0,0,strokeCanvas.width,strokeCanvas.height);
+  strokeCtx.beginPath();strokeCtx.arc(lastPoint.x,lastPoint.y,Number($('brushSize').value)/2,0,Math.PI*2);
+  strokeCtx.fillStyle='#000';strokeCtx.fill();
+ }
+ function moveDraw(e){
+  if(!drawing)return;
+  const p=pointFromEvent(e),size=Number($('brushSize').value);
+  strokeCtx.strokeStyle='#000';strokeCtx.lineWidth=size;strokeCtx.lineCap='round';strokeCtx.lineJoin='round';
+  strokeCtx.beginPath();strokeCtx.moveTo(lastPoint.x,lastPoint.y);strokeCtx.lineTo(p.x,p.y);strokeCtx.stroke();lastPoint=p;
+ }
+ function stopDraw(){
+  if(!drawing)return;
+  drawing=false;lastPoint=null;
+  if(!regionMask){strokeCtx.clearRect(0,0,strokeCanvas.width,strokeCanvas.height);return;}
+  strokeCtx.globalCompositeOperation='destination-in';strokeCtx.drawImage(regionMask,0,0);
+  pctx.save();pctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';
+  if(tool==='eraser')pctx.drawImage(strokeCanvas,0,0);
+  else{
+   const colored=document.createElement('canvas');colored.width=paint.width;colored.height=paint.height;
+   const cctx=colored.getContext('2d');cctx.drawImage(strokeCanvas,0,0);
+   cctx.globalCompositeOperation='source-in';cctx.fillStyle=currentColor;cctx.fillRect(0,0,paint.width,paint.height);
+   pctx.drawImage(colored,0,0);
+  }
+  pctx.restore();strokeCtx.globalCompositeOperation='source-over';strokeCtx.clearRect(0,0,strokeCanvas.width,strokeCanvas.height);regionMask=null;
+ }
+ paint.addEventListener('pointerdown',startDraw);paint.addEventListener('pointermove',moveDraw);
+ paint.addEventListener('pointerup',stopDraw);paint.addEventListener('pointercancel',stopDraw);
+ $('brushTool').addEventListener('click',()=>setTool('brush'));
+ $('eraserTool').addEventListener('click',()=>setTool('eraser'));
+ function setTool(t){tool=t;$('brushTool').classList.toggle('active',t==='brush');$('eraserTool').classList.toggle('active',t==='eraser')}
+ $('undoBtn').addEventListener('click',()=>{
+  const previous=history.pop();if(!previous){showToast('Nothing to undo yet.');return;}
+  pctx.putImageData(previous,0,0);
+ });
+ $('brushSize').addEventListener('input',()=>$('brushValue').textContent=$('brushSize').value+' px');
+ $('clearPaint').addEventListener('click',()=>{
+  if(confirm('Clear all the colors on this page?')){saveHistory();pctx.clearRect(0,0,paint.width,paint.height);}
+ });
+ $('resetPage').addEventListener('click',()=>{
+  if(!currentTemplate)return;
+  if(confirm('Return to the original coloring page?')){if(originalImage){drawPhotoOutline(originalImage)}else drawTemplate(currentTemplate);}
+ });
+ function showToast(msg){
+  let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+  t.textContent=msg;t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000f6e;color:white;padding:11px 16px;border-radius:12px;font-size:12px;z-index:30;box-shadow:0 5px 20px #0003';
+  clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.remove(),2200);
+ }
+ $('saveImage').addEventListener('click',()=>{
+  const out=document.createElement('canvas');out.width=line.width;out.height=line.height;
+  const c=out.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,out.width,out.height);c.drawImage(paint,0,0);c.drawImage(line,0,0);
+  const a=document.createElement('a');a.download='my-coloring-artwork.png';a.href=out.toDataURL('image/png');a.click();showToast('Your artwork is ready to save ✦');
+ });
+ $('uploadButton').addEventListener('click',()=>$('photoInput').click());
+ $('photoInput').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Please choose an image file.');e.target.value='';return;}
+  if(file.size>12*1024*1024){alert('Please choose an image smaller than 12 MB.');e.target.value='';return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();img.onload=()=>{originalImage=img;currentTemplate={id:'uploaded',name:'My photo coloring page'};regionMask=null;drawPhotoOutline(img)};
+   img.onerror=()=>alert('This image could not be opened.');img.src=reader.result;
+  };
+  reader.readAsDataURL(file);e.target.value='';
+ });
+ function drawPhotoOutline(img){
+  const temp=document.createElement('canvas');temp.width=500;temp.height=375;
+  const tc=temp.getContext('2d',{willReadFrequently:true});
+  tc.fillStyle='#fff';tc.fillRect(0,0,500,375);
+  const scale=Math.min(480/img.width,355/img.height),w=img.width*scale,h=img.height*scale;
+  tc.drawImage(img,(500-w)/2,(375-h)/2,w,h);
+  const src=tc.getImageData(0,0,500,375),data=src.data,gray=new Float32Array(500*375);
+  for(let i=0;i<gray.length;i++){const k=i*4;gray[i]=.299*data[k]+.587*data[k+1]+.114*data[k+2];}
+  const out=tc.createImageData(500,375),od=out.data;
+  for(let y=1;y<374;y++)for(let x=1;x<499;x++){
+   const i=y*500+x;
+   const gx=-gray[i-501]+gray[i-499]-2*gray[i-1]+2*gray[i+1]-gray[i+501]+gray[i+499];
+   const gy=-gray[i-501]-2*gray[i-500]-gray[i-499]+gray[i+501]+2*gray[i+500]+gray[i+499];
+   const edge=Math.sqrt(gx*gx+gy*gy);
+   const tone=gray[i];
+   let v=(edge>105 || tone<55)?0:255;
+   const k=i*4;od[k]=od[k+1]=od[k+2]=v;od[k+3]=255;
+  }
+  // Keep a white border and render the generated line art on the main canvas.
+  lctx.fillStyle='#fff';lctx.fillRect(0,0,1000,750);
+  const edgeCanvas=document.createElement('canvas');edgeCanvas.width=500;edgeCanvas.height=375;
+  edgeCanvas.getContext('2d').putImageData(out,0,0);
+  lctx.drawImage(edgeCanvas,0,0,1000,750);
+  pctx.clearRect(0,0,1000,750);history=[];setTitle('My photo coloring page');showEditor();
+ }
+ $('backGallery').addEventListener('click',showGallery);
+ $('newBlank').addEventListener('click',()=>{
+  currentTemplate={id:'blank',name:'My blank canvas'};originalImage=null;regionMask=null;
+  lctx.fillStyle='#fff';lctx.fillRect(0,0,1000,750);pctx.clearRect(0,0,1000,750);history=[];setTitle('My blank canvas');showEditor();
+ });
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.view==='gallery')showGallery();else if(currentTemplate)showEditor();else showToast('Choose a page to start coloring.');
+ }));
+})();
+</script>
+<script src="navigation.js"></script>
+</body>
+</html>

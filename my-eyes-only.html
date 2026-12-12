@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Eyes Only — Private Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --cream:#f2e4ce;--paper:#fbf4e9;--beige:#e6c598;--olive:#a89962;--olive-dark:#777044;
+ --rose:#a76454;--rose-light:#d9a69a;--crimson:#850611;--burgundy:#61140e;
+ --ink:#43251f;--muted:#92766a;--line:rgba(97,20,14,.14);--shadow:0 14px 38px rgba(75,35,22,.12);
+}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:
+ radial-gradient(ellipse at 12% 8%,rgba(168,153,98,.19),transparent 30%),
+ radial-gradient(ellipse at 90% 18%,rgba(167,100,84,.16),transparent 28%),
+ linear-gradient(135deg,#ead8bd,#f6eddf 48%,#e8d1b9);min-height:100vh}
+button,input,textarea,select{font:inherit} button{cursor:pointer}
+.app{max-width:1240px;margin:auto;padding:28px 24px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border-radius:16px;background:var(--burgundy);color:#f8e8d1;display:grid;place-items:center;font-family:'Playfair Display';font-size:24px;box-shadow:0 7px 18px #61140e35}
+.brand h1{font:600 23px 'Playfair Display';margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:13px;padding:11px 15px;background:#fff8ee;color:var(--burgundy);font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px #61140e18}.btn.primary{background:var(--burgundy);color:#fff0df;border-color:var(--burgundy)}.btn.olive{background:var(--olive-dark);color:white;border-color:var(--olive-dark)}.btn.danger{color:var(--crimson)}
+.hero{position:relative;overflow:hidden;padding:34px 38px;border-radius:26px;background:linear-gradient(115deg,#6b1c16,#8b171d 58%,#a76454);color:#fff0df;box-shadow:var(--shadow);margin-bottom:28px}
+.hero:after{content:"✦  ❧  ✧";position:absolute;right:28px;bottom:8px;font:50px 'Playfair Display';color:#f4d9ae38;letter-spacing:10px}
+.hero small{letter-spacing:2.5px;text-transform:uppercase;color:#e9c9a5}.hero h2{font:600 clamp(28px,4vw,42px) 'Playfair Display';margin:10px 0}.hero p{max-width:620px;line-height:1.7;color:#f4dfc8;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:26px 0 16px}.section-head h2{font:600 25px 'Playfair Display';margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.notebooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:20px}
+.book{min-height:270px;border-radius:19px;padding:14px;position:relative;overflow:hidden;box-shadow:0 12px 25px #4c261a22;cursor:pointer;transition:.25s;border:1px solid #ffffff65;display:flex;flex-direction:column;justify-content:space-between}
+.book:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 18px 30px #4c261a2c}
+.book-cover{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center}
+.book-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000008,#2d0c0c65)}
+.book.no-cover{background:var(--paper);border:1px dashed #a7645480;box-shadow:0 9px 22px #4c261a12}
+.book.no-cover .book-cover{display:none}
+.book-content{position:relative;z-index:1;color:#fff8ed;display:flex;flex-direction:column;height:100%;min-height:240px;justify-content:space-between;text-shadow:0 2px 8px #32120b65}
+.book.no-cover .book-content{color:var(--burgundy);text-shadow:none}
+.book-top{display:flex;justify-content:space-between;align-items:center}.book-icon{font-size:22px}.book-menu{border:0;background:#fff3e8b9;color:var(--burgundy);border-radius:10px;width:32px;height:32px;font-size:18px}
+.book-title{font:600 24px 'Playfair Display';overflow-wrap:anywhere}.book-meta{font-size:12px;opacity:.9;display:flex;justify-content:space-between;gap:8px}
+.cover-ribbon{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;background:#fff1df35;border:1px solid #fff5e055;padding:6px 9px;border-radius:20px;width:max-content}
+.empty{grid-column:1/-1;text-align:center;padding:46px 20px;background:#fff8ee9c;border:1px dashed #a7645470;border-radius:20px;color:var(--muted)}
+.empty strong{display:block;color:var(--burgundy);font:22px 'Playfair Display';margin:8px}
+.overlay{position:fixed;inset:0;background:#28120fd1;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.overlay.show{display:flex}.modal{background:var(--paper);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:25px;box-shadow:0 25px 80px #1e0c0c70}
+.modal h2{font:600 27px 'Playfair Display';margin:0 0 7px;color:var(--burgundy)}.modal-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-weight:700;font-size:13px;color:#71443a}.field input,.field textarea,.field select{width:100%;border:1px solid #d9c2a6;border-radius:12px;background:#fffaf3;padding:12px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #a764541b}.field textarea{min-height:130px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px;flex-wrap:wrap}
+.cover-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cover-choice{height:100px;border:2px solid transparent;border-radius:13px;overflow:hidden;position:relative;cursor:pointer;background-size:cover;background-position:center}
+.cover-choice.selected{border-color:var(--crimson);outline:3px solid #85061120}.cover-choice span{position:absolute;bottom:6px;left:7px;color:white;font-size:10px;text-shadow:0 1px 4px #321}
+.upload-cover{height:100px;border:1px dashed #a76454;border-radius:13px;display:grid;place-items:center;color:var(--burgundy);background:#f3e5d3;cursor:pointer;text-align:center;font-size:12px;padding:8px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.toolbar .btn{padding:9px 12px}
+.entries{display:grid;gap:13px}.entry{background:#fffaf2;border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:0 5px 15px #4c261a0b}.entry h3{font:600 20px 'Playfair Display';margin:0 0 7px}.entry p{white-space:pre-wrap;line-height:1.7;margin:0;color:#68463d}.entry-date{font-size:11px;color:var(--muted);margin-bottom:10px}.entry img{max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:12px}.entry-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}.entry-actions button{font-size:12px;padding:7px 10px}
+.back{margin-bottom:18px}.notice{padding:12px 14px;border-radius:12px;background:#eee7d3;color:#64542d;font-size:12px;line-height:1.6;margin:12px 0}
+.lock-card{max-width:440px;text-align:center}.lock-icon{font-size:40px;margin-bottom:8px}.lock-card .field{text-align:left}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--burgundy);color:#fff4e8;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow);font-size:13px}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media(max-width:650px){.app{padding:18px 14px 40px}.topbar{align-items:flex-start;flex-direction:column}.hero{padding:26px 23px}.cover-options{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}.book{min-height:245px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">✦</div><div><h1>My Eyes Only</h1><p>A little world of your own</p></div></div>
+ <div class="top-actions"><button class="btn" id="securityBtn">♧ Privacy settings</button><button class="btn primary" id="newBookBtn">＋ New notebook</button></div>
+</header>
+<section class="hero">
+ <small>YOUR PRIVATE CORNER</small><h2>Some thoughts deserve<br>a place of their own.</h2>
+ <p>Create personal notebooks, keep your memories and collect the little things you never want to lose. Make this space yours.</p>
+</section>
+<section id="libraryView">
+ <div class="section-head"><div><h2>Your notebooks</h2><p>Choose a notebook to open its pages.</p></div><span id="bookCount" style="color:var(--muted);font-size:13px"></span></div>
+ <div class="notebooks" id="notebooks"></div>
+</section>
+<section id="bookView" class="hidden">
+ <button class="btn back" id="backBtn">← All notebooks</button>
+ <div class="section-head"><div><h2 id="activeBookTitle">Notebook</h2><p id="activeBookInfo">Your private pages</p></div><button class="btn primary" id="newEntryBtn">＋ Add a page</button></div>
+ <div class="toolbar"><button class="btn" id="editBookBtn">✎ Edit notebook</button><button class="btn danger" id="deleteBookBtn">Delete notebook</button></div>
+ <div class="entries" id="entries"></div>
+</section>
+</div>
+<div class="overlay" id="bookModal"><div class="modal">
+ <h2 id="bookModalTitle">Create a notebook</h2><p class="modal-sub">Give your notebook a name and choose how it should look.</p>
+ <div class="field"><label>Notebook name</label><input id="bookName" maxlength="45" placeholder="e.g. Little memories"></div>
+ <div class="field"><label>Choose an icon</label><select id="bookIcon"><option>✧</option><option>🌷</option><option>🍂</option><option>🦋</option><option>🌙</option><option>♡</option><option>📖</option><option>⭐</option><option>🌿</option><option>☁️</option></select></div>
+ <div class="field"><label>Cover style <span style="font-weight:400;color:#987">— optional</span></label>
+  <div class="cover-options" id="coverOptions"></div>
+  <label class="upload-cover" for="coverUpload">＋ Choose a photo<br><small>From your phone or computer</small></label><input id="coverUpload" type="file" accept="image/*" class="hidden">
+  <button class="btn" type="button" id="noCoverBtn" style="margin-top:9px">No cover</button>
+ </div>
+ <div class="modal-actions"><button class="btn" data-close="bookModal">Cancel</button><button class="btn primary" id="saveBookBtn">Save notebook</button></div>
+</div></div>
+<div class="overlay" id="entryModal"><div class="modal">
+ <h2 id="entryModalTitle">A new page</h2><p class="modal-sub">Write freely. This page belongs to you.</p>
+ <div class="field"><label>Page title</label><input id="entryTitle" maxlength="80" placeholder="A little title..."></div>
+ <div class="field"><label>Your words</label><textarea id="entryText" placeholder="Start writing here..."></textarea></div>
+ <div class="field"><label>Add a photo <span style="font-weight:400;color:#987">— optional</span></label><input id="entryPhoto" type="file" accept="image/*"></div>
+ <div class="modal-actions"><button class="btn" data-close="entryModal">Cancel</button><button class="btn primary" id="saveEntryBtn">Save page</button></div>
+</div></div>
+<div class="overlay" id="securityModal"><div class="modal">
+ <h2>Privacy settings</h2><p class="modal-sub">By default, your space opens directly. A password is optional.</p>
+ <div id="securityContent"></div>
+ <div class="modal-actions"><button class="btn" data-close="securityModal">Close</button></div>
+</div></div>
+<div class="overlay" id="unlockModal"><div class="modal lock-card">
+ <div class="lock-icon">🔐</div><h2>Welcome back</h2><p class="modal-sub">Enter your private-space password to unlock your notebooks.</p>
+ <div class="field"><label>Password</label><input id="unlockPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
+ <p id="unlockError" style="color:var(--crimson);font-size:12px"></p><button class="btn primary" id="unlockBtn" style="width:100%">Unlock my space</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='myEyesOnly_v1';
+const COVER_STYLES=[
+ {name:'Warm paper',css:'linear-gradient(145deg,#ead1aa,#b98661),repeating-linear-gradient(0deg,#ffffff15 0 1px,transparent 1px 5px)'},
+ {name:'Olive garden',css:'linear-gradient(145deg,#a9a16c,#555b38)'},
+ {name:'Dusty rose',css:'linear-gradient(145deg,#d49b8e,#8c4e48)'},
+ {name:'Crimson',css:'linear-gradient(145deg,#a40e1c,#5b0710)'},
+ {name:'Burgundy',css:'linear-gradient(145deg,#7d241b,#3f100d)'},
+ {name:'Autumn leaves',css:'radial-gradient(circle at 20% 20%,#d6a45d 0 8%,transparent 9%),radial-gradient(circle at 80% 35%,#a33b20 0 10%,transparent 11%),radial-gradient(circle at 45% 75%,#78804a 0 12%,transparent 13%),linear-gradient(135deg,#e6c598,#8d3927)'}
+];
+let state={books:[]},activeBook=null,editingBook=null,editingEntry=null,selectedCover={type:'preset',value:0},photoData=null,entryPhotoData=null;
+let encryptedRecord=null,unlocked=false,cryptoKey=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function show(id){$(id).classList.add('show')}function hide(id){$(id).classList.remove('show')}
+function openOverlay(id){show(id)}function closeOverlay(id){hide(id)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o && o.id!=='unlockModal')hide(o.id)}));
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptState(password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),plain=new TextEncoder().encode(JSON.stringify(state)),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);return {v:1,salt:b64(salt),iv:b64(iv),cipher:b64(cipher)}}
+async function decryptRecord(password,record){const key=await deriveKey(password,un64(record.salt)),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(record.iv)},key,un64(record.cipher));return {state:JSON.parse(new TextDecoder().decode(plain)),key}}
+function readRecord(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch{return null}}
+function savePlain(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({mode:'plain',state}));return true}catch(e){toast('Storage is full. Try using smaller photos.');return false}}
+async function persist(){try{if(encryptedRecord){const record=await encryptState(currentPassword);localStorage.setItem(STORAGE_KEY,JSON.stringify({mode:'encrypted',record}));encryptedRecord=record}else savePlain()}catch(e){toast('Could not save. Please try a smaller photo.');console.error(e)}}
+let currentPassword=null;
+function coverBackground(book){if(book.cover?.type==='preset')return COVER_STYLES[book.cover.value]?.css||COVER_STYLES[0].css;if(book.cover?.type==='photo')return `url("${book.cover.value}") center/cover`;return ''}
+function renderBooks(){const host=$('notebooks');$('bookCount').textContent=`${state.books.length} ${state.books.length===1?'notebook':'notebooks'}`;host.innerHTML='';
+ if(!state.books.length){host.innerHTML='<div class="empty"><div style="font-size:32px">❧</div><strong>Your first little notebook</strong>It is waiting for your thoughts, memories and ideas.<br><br><button class="btn primary" onclick="newBook()">Create my first notebook</button></div>';return}
+ state.books.forEach(book=>{const card=document.createElement('article');card.className='book'+(!book.cover||book.cover.type==='none'?' no-cover':'');const bg=coverBackground(book);card.innerHTML=`<div class="book-cover"></div><div class="book-content"><div class="book-top"><span class="book-icon">${esc(book.icon||'✧')}</span><button class="book-menu" title="Edit notebook">···</button></div><div><div class="cover-ribbon">Private collection</div><div class="book-title">${esc(book.name)}</div><div class="book-meta"><span>${(book.entries||[]).length} pages</span><span>✦ My space</span></div></div></div>`;if(bg)card.querySelector('.book-cover').style.background=bg;card.querySelector('.book-menu').onclick=e=>{e.stopPropagation();editBook(book.id)};card.onclick=()=>openBook(book.id);host.appendChild(card)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function newBook(){editingBook=null;selectedCover={type:'preset',value:0};photoData=null;$('bookName').value='';$('bookIcon').value='✧';$('bookModalTitle').textContent='Create a notebook';renderCoverChoices();show('bookModal')}
+function editBook(id){const b=state.books.find(x=>x.id===id);if(!b)return;editingBook=id;selectedCover=b.cover||{type:'none'};photoData=selectedCover.type==='photo'?selectedCover.value:null;$('bookName').value=b.name;$('bookIcon').value=b.icon||'✧';$('bookModalTitle').textContent='Edit notebook';renderCoverChoices();show('bookModal')}
+function renderCoverChoices(){const host=$('coverOptions');host.innerHTML='';COVER_STYLES.forEach((c,i)=>{const d=document.createElement('div');d.className='cover-choice'+(selectedCover.type==='preset'&&selectedCover.value===i?' selected':'');d.style.background=c.css;d.innerHTML=`<span>${c.name}</span>`;d.onclick=()=>{selectedCover={type:'preset',value:i};photoData=null;renderCoverChoices()};host.appendChild(d)})}
+$('coverUpload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{photoData=await imageToData(f,1100,.82);selectedCover={type:'photo',value:photoData};renderCoverChoices();toast('Your photo is ready as a cover.')}catch{toast('Could not use this image.')}e.target.value=''};
+$('noCoverBtn').onclick=()=>{selectedCover={type:'none'};photoData=null;renderCoverChoices();toast('No cover selected.')};
+async function imageToData(file,max=1400,quality=.82){if(!file.type.startsWith('image/'))throw Error('image');const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',quality)}finally{URL.revokeObjectURL(url)}}
+$('saveBookBtn').onclick=async()=>{const name=$('bookName').value.trim();if(!name){toast('Please give your notebook a name.');return}let cover=selectedCover;if(cover.type==='photo'&&photoData)cover={type:'photo',value:photoData};if(editingBook){const b=state.books.find(x=>x.id===editingBook);b.name=name;b.icon=$('bookIcon').value;b.cover=cover}else state.books.unshift({id:crypto.randomUUID(),name,icon:$('bookIcon').value,cover,entries:[]});hide('bookModal');await persist();renderBooks();toast('Notebook saved.')};
+function openBook(id){activeBook=id;const b=state.books.find(x=>x.id===id);if(!b)return;$('libraryView').classList.add('hidden');$('bookView').classList.remove('hidden');$('activeBookTitle').textContent=b.icon+' '+b.name;$('activeBookInfo').textContent=`${b.entries.length} pages · Your private collection`;renderEntries()}
+function renderEntries(){const b=state.books.find(x=>x.id===activeBook),host=$('entries');host.innerHTML='';if(!b)return;if(!b.entries.length){host.innerHTML='<div class="empty"><div style="font-size:30px">✎</div><strong>This notebook is still waiting</strong>Add your first page whenever you are ready.</div>';return}b.entries.slice().sort((a,c)=>c.created-a.created).forEach(en=>{const d=document.createElement('article');d.className='entry';d.innerHTML=`<div class="entry-date">${new Date(en.created).toLocaleString()}</div><h3>${esc(en.title||'Untitled page')}</h3><p>${esc(en.text||'')}</p>${en.photo?`<img src="${en.photo}" alt="Attached memory">`:''}<div class="entry-actions"><button class="btn" data-edit="${en.id}">Edit</button><button class="btn danger" data-delete="${en.id}">Delete</button></div>`;host.appendChild(d)});host.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>editEntry(x.dataset.edit));host.querySelectorAll('[data-delete]').forEach(x=>x.onclick=()=>deleteEntry(x.dataset.delete))}
+function newEntry(){editingEntry=null;entryPhotoData=null;$('entryTitle').value='';$('entryText').value='';$('entryPhoto').value='';$('entryModalTitle').textContent='A new page';show('entryModal')}
+function editEntry(id){const b=state.books.find(x=>x.id===activeBook),en=b.entries.find(x=>x.id===id);editingEntry=id;entryPhotoData=en.photo||null;$('entryTitle').value=en.title;$('entryText').value=en.text;$('entryPhoto').value='';$('entryModalTitle').textContent='Edit page';show('entryModal')}
+$('entryPhoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{entryPhotoData=await imageToData(f,1200,.78);toast('Photo attached.')}catch{toast('Could not use this image.')}e.target.value=''};
+$('saveEntryBtn').onclick=async()=>{const b=state.books.find(x=>x.id===activeBook);if(!b)return;const item={title:$('entryTitle').value.trim(),text:$('entryText').value,photo:entryPhotoData,created:Date.now()};if(editingEntry){const i=b.entries.findIndex(x=>x.id===editingEntry);item.id=editingEntry;item.created=b.entries[i].created;b.entries[i]=item}else{item.id=crypto.randomUUID();b.entries.unshift(item)}hide('entryModal');await persist();renderEntries();$('activeBookInfo').textContent=`${b.entries.length} pages · Your private collection`;toast('Page saved.')};
+async function deleteEntry(id){if(!confirm('Delete this page permanently?'))return;const b=state.books.find(x=>x.id===activeBook);b.entries=b.entries.filter(x=>x.id!==id);await persist();renderEntries();toast('Page deleted.')}
+$('deleteBookBtn').onclick=async()=>{if(!confirm('Delete this notebook and all its pages?'))return;state.books=state.books.filter(x=>x.id!==activeBook);activeBook=null;$('bookView').classList.add('hidden');$('libraryView').classList.remove('hidden');await persist();renderBooks();toast('Notebook deleted.')};
+$('editBookBtn').onclick=()=>editBook(activeBook);$('backBtn').onclick=()=>{$('bookView').classList.add('hidden');$('libraryView').classList.remove('hidden');activeBook=null;renderBooks()};$('newEntryBtn').onclick=newEntry;$('newBookBtn').onclick=newBook;
+function securityUI(){const host=$('securityContent');host.innerHTML='';if(encryptedRecord){host.innerHTML=`<div class="notice">Password protection is ON. Your notebook data is encrypted on this device. Your password is never saved by this page.</div><button class="btn olive" id="changePassBtn">Change password</button> <button class="btn danger" id="disablePassBtn">Turn off password</button>`;$('changePassBtn').onclick=changePassword;$('disablePassBtn').onclick=disablePassword}else{host.innerHTML=`<div class="notice">Password protection is OFF. Your space opens directly. Without a password, anyone using this browser profile may be able to view the saved content.</div><button class="btn primary" id="enablePassBtn">Set a password</button>`;$('enablePassBtn').onclick=enablePassword}}
+$('securityBtn').onclick=()=>{securityUI();show('securityModal')};
+async function enablePassword(){const p=prompt('Create a password (at least 8 characters). It will not be stored.');if(p===null)return;if(p.length<8){toast('Use at least 8 characters.');return}const confirmP=prompt('Enter the password one more time.');if(p!==confirmP){toast('The passwords did not match.');return}try{const record=await encryptState(p);localStorage.setItem(STORAGE_KEY,JSON.stringify({mode:'encrypted',record}));encryptedRecord=record;currentPassword=p;securityUI();toast('Password protection enabled.')}catch(e){toast('Password protection needs a secure browser context. Open this page using VS Code Live Server.');console.error(e)}}
+async function changePassword(){const old=prompt('Enter your current password.');if(old===null)return;try{await decryptRecord(old,encryptedRecord)}catch{toast('That password is not correct.');return}const p=prompt('Choose a new password (at least 8 characters).');if(p===null)return;if(p.length<8){toast('Use at least 8 characters.');return}const p2=prompt('Confirm the new password.');if(p!==p2){toast('The passwords did not match.');return}currentPassword=p;await persist();securityUI();toast('Password changed.')}
+async function disablePassword(){const p=prompt('Enter your current password to turn protection off.');if(p===null)return;try{const result=await decryptRecord(p,encryptedRecord);state=result.state;encryptedRecord=null;currentPassword=null;savePlain();securityUI();toast('Password protection turned off.')}catch{toast('That password is not correct.')}} 
+async function init(){const saved=readRecord();if(saved?.mode==='encrypted'){encryptedRecord=saved.record;show('unlockModal');$('unlockPassword').focus()}else{state=saved?.state||{books:[]};unlocked=true;renderBooks()}}
+$('unlockBtn').onclick=async()=>{const p=$('unlockPassword').value;if(!p)return;try{const result=await decryptRecord(p,encryptedRecord);state=result.state;currentPassword=p;cryptoKey=result.key;unlocked=true;hide('unlockModal');renderBooks();$('unlockPassword').value='';toast('Your private space is unlocked.')}catch{$('unlockError').textContent='Incorrect password. Please try again.'}};
+$('unlockPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click()});
+init();
+</script>
+<script src="navigation.js"></script>
+</body></html>

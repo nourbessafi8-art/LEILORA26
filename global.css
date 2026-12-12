@@ -1,0 +1,218 @@
+
+/* =================================
+   PROJECT — GLOBAL VISUAL IDENTITY
+================================= */
+
+:root {
+  --crimson: #960F0F;
+  --sand: #E6C873;
+  --alabaster: #F5F5EB;
+  --cerulean: #96C3FF;
+  --sapphire: #000F6E;
+
+  --white: #FFFFFF;
+  --text: #25243A;
+  --muted: #77758A;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+
+  --shadow-soft: 0 6px 20px rgba(0, 15, 110, 0.08);
+  --shadow-card: 0 10px 30px rgba(0, 15, 110, 0.10);
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--alabaster);
+  background-image:
+    radial-gradient(circle, rgba(150, 15, 15, 0.13) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(150, 195, 255, 0.25) 2px, transparent 3px);
+  background-size: 32px 32px, 55px 55px;
+  background-position: 0 0, 15px 20px;
+  overflow-x: hidden;
+}
+
+/* DECORATIVE ELEMENTS */
+
+.decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.decoration-star {
+  color: var(--crimson);
+  font-size: 25px;
+}
+
+.decoration-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+
+.decoration-circle {
+  width: 90px;
+  height: 90px;
+  border: 2px dashed var(--cerulean);
+  border-radius: 50%;
+}
+
+.decoration-blob {
+  width: 120px;
+  height: 100px;
+  background: var(--sand);
+  border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+  opacity: 0.45;
+}
+
+/* GENERAL ELEMENTS */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* SHARED CARDS */
+
+.card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid rgba(0, 15, 110, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* SHARED BUTTONS */
+
+.primary-button {
+  background: var(--crimson);
+  color: var(--white);
+  padding: 12px 22px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(150, 15, 15, 0.2);
+}
+
+.secondary-button {
+  background: var(--cerulean);
+  color: var(--sapphire);
+  padding: 12px 22px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+/* SELECTION */
+
+::selection {
+  background: var(--sand);
+  color: var(--sapphire);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--alabaster);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cerulean);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson);
+}
+
+/* GLOBAL THEME SETTINGS */
+
+html[data-theme="dark"] {
+  --alabaster: #202234;
+  --white: #2B2E43;
+  --text: #F5F5EB;
+  --muted: #C0BED0;
+  --sapphire: #96C3FF;
+  --sand: #E6C873;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-decorations="false"] body {
+  background-image: none;
+}
+
+html[data-theme="dark"] .journal-editor {
+  background-color: #292B40;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: var(--text);
+}
+
+html[lang="ar"] body {
+  direction: rtl;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+html[lang="en"] body {
+  direction: ltr;
+}

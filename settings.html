@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings | LEILORA</title>
+<style>
+:root{--wine:#850611;--burgundy:#61140e;--cream:#f5f5eb;--paper:#fffdf5;--sand:#e6c598;--olive:#a89962;--ink:#35251f;--blue:#96c3ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5f0e4,#f7e9df);color:var(--ink);font-family:Georgia,serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{max-width:1180px;margin:auto;padding:25px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:13px;letter-spacing:3px;color:var(--wine);font-weight:bold}.top h1{margin:6px 0 0;font-size:clamp(28px,5vw,42px)}
+.home{color:white;background:var(--wine);padding:10px 17px;border-radius:25px;text-decoration:none;font: bold 14px Arial}
+.wrap{max-width:1180px;margin:15px auto 60px;padding:0 22px;display:grid;grid-template-columns:260px 1fr;gap:22px}
+nav,.panel{background:rgba(255,253,245,.92);border:1px solid #ddcba9;border-radius:22px;box-shadow:0 10px 28px #5c30120d}
+nav{padding:13px;height:max-content;position:sticky;top:15px}
+nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:13px;color:var(--ink);display:flex;gap:10px;align-items:center;font-size:14px}
+nav button.active,nav button:hover{background:#f1e4d2;color:var(--wine)}
+main{min-width:0}.intro{padding:23px 25px;margin-bottom:15px;background:linear-gradient(120deg,#850611,#61140e);color:#fff8e9;border-radius:22px}
+.intro h2{margin:0 0 7px;font-size:27px}.intro p{margin:0;opacity:.9}
+.panel{padding:24px;display:none}.panel.active{display:block}.panel h2{margin:0 0 5px;font-size:25px}.sub{color:#806f5b;margin:0 0 22px;font:14px Arial}
+.field{padding:14px 0;border-top:1px solid #eee3d2;display:flex;align-items:center;justify-content:space-between;gap:20px}.field:first-of-type{border-top:0}
+.field .desc{min-width:0}.field strong{display:block;font-size:16px}.field small{display:block;color:#867665;font:12px/1.5 Arial;margin-top:4px}
+input[type=text],input[type=email],input[type=number],select,textarea{background:#fff;border:1px solid #d9c9ad;border-radius:10px;padding:10px;color:#35251f;max-width:260px;width:100%}
+input[type=color]{width:55px;height:40px;border:0;background:transparent}input[type=checkbox]{width:19px;height:19px;accent-color:var(--wine)}
+textarea{max-width:360px;min-height:75px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.action{border:0;border-radius:12px;background:var(--wine);color:white;padding:11px 17px;font-weight:bold}.secondary{background:#eadcc7;color:#51231d}
+.notice{font:13px/1.6 Arial;background:#f7efdf;border-left:4px solid var(--olive);padding:12px;border-radius:8px;margin-top:14px}
+.status{font:13px Arial;color:#54713c;margin-top:12px;min-height:18px}
+.color-row{display:flex;gap:8px;align-items:center}.swatch{width:26px;height:26px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cbb99d;cursor:pointer}
+footer{text-align:center;color:#8b7967;font:12px Arial;padding:20px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:12px;padding:10px}.field{align-items:flex-start;flex-direction:column}.field input,.field select,.field textarea{max-width:none}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">LEILORA · CONTROL CENTER</div><h1>Settings</h1></div>
+  <a class="home" href="index.html">⌂ Home</a>
+</header>
+<div class="wrap">
+<nav id="settingsNav" aria-label="Settings categories">
+<button class="active" data-panel="appearance">✿ Appearance</button>
+<button data-panel="language">文 Language</button>
+<button data-panel="profile">♡ Profile & Account</button>
+<button data-panel="privacy">◈ Privacy & Security</button>
+<button data-panel="notifications">♧ Notifications</button>
+<button data-panel="data">▤ Data & Storage</button>
+<button data-panel="dashboard">⌂ Dashboard</button>
+<button data-panel="trackers">◷ Trackers</button>
+<button data-panel="writing">✎ Writing</button>
+<button data-panel="accessibility">◉ Accessibility</button>
+<button data-panel="about">ⓘ About LEILORA</button>
+</nav>
+<main>
+<section class="intro"><h2>Customize your little universe.</h2><p>One place for the preferences that shape your whole experience.</p></section>
+
+<section class="panel active" id="appearance">
+<h2>Appearance</h2><p class="sub">Themes, colors and fonts · Changes apply across pages connected to the global settings file.</p>
+<div class="field"><div class="desc"><strong>Theme</strong><small>Choose the overall mood.</small></div><select id="theme"><option value="autumn">Autumn Vintage</option><option value="light">Soft Light</option><option value="dark">Dark (basic preference)</option></select></div>
+<div class="field"><div class="desc"><strong>Accent color</strong><small>Main accent used by compatible components.</small></div><input id="accent" type="color"></div>
+<div class="field"><div class="desc"><strong>Background color</strong><small>Global page background variable.</small></div><input id="background" type="color"></div>
+<div class="field"><div class="desc"><strong>Text color</strong><small>Global text color variable.</small></div><input id="textColor" type="color"></div>
+<div class="field"><div class="desc"><strong>Font family</strong><small>Applied as the default font across pages.</small></div><select id="font"><option value="system">Clean Sans</option><option value="serif">Classic Serif</option><option value="rounded">Rounded</option><option value="mono">Monospace</option></select></div>
+<div class="field"><div class="desc"><strong>Interface text size</strong></div><select id="fontSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></div>
+</section>
+
+<section class="panel" id="language">
+<h2>Language</h2><p class="sub">Choose your interface language.</p>
+<div class="field"><div class="desc"><strong>Interface language</strong><small>Arabic and French translations apply to elements marked for translation. Unmarked page text stays as written.</small></div><select id="language"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select></div>
+<div class="notice">To translate every page completely, its visible labels and messages must be connected to translation keys. This shared system provides the foundation; it cannot automatically translate arbitrary text.</div>
+</section>
+
+<section class="panel" id="profile">
+<h2>Profile & Account</h2><p class="sub">Local profile details for this browser. No account or online login is created.</p>
+<div class="field"><div class="desc"><strong>Display name</strong><small>Shown only where a page reads this setting.</small></div><input id="profileName" type="text" placeholder="Your name"></div>
+<div class="field"><div class="desc"><strong>About me</strong></div><textarea id="profileBio" placeholder="A little introduction..."></textarea></div>
+<div class="notice">These details are stored on this device in this browser. They are not sent to a server.</div>
+</section>
+
+<section class="panel" id="privacy">
+<h2>Privacy & Security</h2><p class="sub">Protect your private space.</p>
+<div class="field"><div class="desc"><strong>Private space protection</strong><small>Password protection is managed inside My Eyes Only. This setting does not replace its encryption.</small></div><a href="my-eyes-only.html">Open My Eyes Only ↗</a></div>
+<div class="notice">Do not store passwords or sensitive secrets in ordinary profile settings. Keep a safe backup of encrypted notebooks; forgotten encryption passwords cannot be recovered by the app.</div>
+</section>
+
+<section class="panel" id="notifications">
+<h2>Notifications</h2><p class="sub">Reminders and alerts.</p>
+<div class="field"><div class="desc"><strong>Enable browser reminders</strong><small>Allows this site to request browser notification permission. Actual scheduled reminders need reminder logic in the relevant section.</small></div><input id="reminders" type="checkbox"></div>
+<button class="action" id="requestNotifications">Request notification permission</button>
+<div class="notice" id="notificationInfo">Browser notifications may not work until permission is granted, and some browsers restrict them on local files.</div>
+</section>
+
+<section class="panel" id="data">
+<h2>Data & Storage</h2><p class="sub">Backup and manage your data.</p>
+<div class="notice">The backup includes this app's localStorage data in this browser. It does not include files saved elsewhere, and it is not cloud sync.</div>
+<div class="actions"><button class="action" id="exportData">Export backup</button><label class="action secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="actions"><button class="action secondary" id="clearSettings">Reset settings only</button></div>
+<div class="status" id="dataStatus" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="dashboard">
+<h2>Dashboard</h2><p class="sub">Customize your home.</p>
+<div class="field"><div class="desc"><strong>Show welcome message</strong></div><input id="dashboardWelcome" type="checkbox"></div>
+<div class="field"><div class="desc"><strong>Show calendar</strong></div><input id="dashboardCalendar" type="checkbox"></div>
+<div class="notice">Your Dashboard page must read these preferences to hide or show the matching components. Existing independent dashboard controls may need to be connected.</div>
+</section>
+
+<section class="panel" id="trackers">
+<h2>Trackers</h2><p class="sub">Charts, currency and periods.</p>
+<div class="field"><div class="desc"><strong>Preferred currency</strong><small>Used by trackers that read the shared currency preference.</small></div><select id="currency"><option value="DZD">DZD · Algerian dinar</option><option value="EUR">EUR · Euro</option><option value="USD">USD · US dollar</option><option value="GBP">GBP · Pound sterling</option><option value="CAD">CAD · Canadian dollar</option></select></div>
+<div class="field"><div class="desc"><strong>Default summary period</strong></div><select id="trackerPeriod"><option value="week">Week</option><option value="month">Month</option><option value="term">Term</option><option value="year">Year</option></select></div>
+<div class="notice">These are shared defaults. The trackers page must read LEILORASettings.get() to use them in calculations and labels.</div>
+</section>
+
+<section class="panel" id="writing">
+<h2>Writing</h2><p class="sub">Customize your editor.</p>
+<div class="field"><div class="desc"><strong>Editor font</strong></div><select id="writingFont"><option>Georgia</option><option>Arial</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option></select></div>
+<div class="field"><div class="desc"><strong>Editor text size</strong></div><select id="writingSize"><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option></select></div>
+<div class="field"><div class="desc"><strong>Line spacing</strong></div><select id="writingLineHeight"><option value="1.4">Compact</option><option value="1.7">Comfortable</option><option value="2">Wide</option></select></div>
+</section>
+
+<section class="panel" id="accessibility">
+<h2>Accessibility</h2><p class="sub">Make LEILORA comfortable.</p>
+<div class="field"><div class="desc"><strong>High contrast</strong><small>Improves contrast for readability.</small></div><input id="contrast" type="checkbox"></div>
+<div class="field"><div class="desc"><strong>Reduce motion</strong><small>Reduces most page animations and transitions.</small></div><input id="reduceMotion" type="checkbox"></div>
+</section>
+
+<section class="panel" id="about">
+<h2>About LEILORA</h2><p class="sub">Version and information.</p>
+<div class="field"><div class="desc"><strong>LEILORA</strong><small>A Universe of Ideas</small></div><strong>Version 1.0</strong></div>
+<div class="field"><div class="desc"><strong>Storage model</strong><small>Local browser storage. No user accounts required.</small></div></div>
+</section>
+
+<div class="actions"><button class="action" id="saveSettings">Save changes</button><button class="action secondary" id="reloadSettings">Reload saved settings</button></div>
+<div class="status" id="saveStatus" aria-live="polite"></div>
+</main>
+</div>
+<footer>Made with care · LEILORA</footer>
+
+<script src="global-settings.js"></script>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const fields = ["theme","accent","background","textColor","font","fontSize","language","profileName","profileBio","reminders","dashboardWelcome","dashboardCalendar","currency","trackerPeriod","writingFont","writingSize","writingLineHeight","contrast","reduceMotion"];
+ const defaults = {
+ theme:"autumn",accent:"#850611",background:"#F5F5EB",textColor:"#35251F",font:"system",fontSize:"medium",
+ language:"en",profileName:"",profileBio:"",reminders:false,dashboardWelcome:true,dashboardCalendar:true,
+ currency:"DZD",trackerPeriod:"month",writingFont:"Georgia",writingSize:"16",writingLineHeight:"1.7",contrast:false,reduceMotion:false
+ };
+ function load() {
+   const s = window.LEILORASettings ? LEILORASettings.get() : defaults;
+   fields.forEach(k => { const el=$(k); if(!el)return; if(el.type==="checkbox")el.checked=!!s[k]; else el.value=s[k] ?? defaults[k] ?? ""; });
+ }
+ function collect() {
+   const out={};
+   fields.forEach(k=>{const el=$(k);if(el)out[k]=el.type==="checkbox"?el.checked:el.value;});
+   return out;
+ }
+ function save() {
+   LEILORASettings.set(collect());
+   $("saveStatus").textContent="Your settings have been saved on this device.";
+ }
+ $("settingsNav").addEventListener("click", e=>{
+   const b=e.target.closest("button[data-panel]"); if(!b)return;
+   document.querySelectorAll("#settingsNav button").forEach(x=>x.classList.toggle("active",x===b));
+   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.panel));
+ });
+ $("saveSettings").addEventListener("click",save);
+ $("reloadSettings").addEventListener("click",()=>{load();$("saveStatus").textContent="Loaded saved settings.";});
+ $("requestNotifications").addEventListener("click",async()=>{
+   if(!("Notification" in window)){$("notificationInfo").textContent="This browser does not support notifications.";return;}
+   const p=await Notification.requestPermission();
+   $("notificationInfo").textContent="Notification permission: "+p;
+ });
+ $("exportData").addEventListener("click",()=>{
+   const data={format:"LEILORA-local-backup",version:1,createdAt:new Date().toISOString(),localStorage:{}};
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);data.localStorage[k]=localStorage.getItem(k);}
+   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="leilora-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);
+   $("dataStatus").textContent="Backup file created.";
+ });
+ $("importFile").addEventListener("change",async e=>{
+   const file=e.target.files[0];if(!file)return;
+   try{
+     const data=JSON.parse(await file.text());
+     if(!data.localStorage || typeof data.localStorage!=="object")throw new Error("Invalid backup file");
+     if(!confirm("Importing replaces matching local data in this browser. Continue?"))return;
+     Object.entries(data.localStorage).forEach(([k,v])=>localStorage.setItem(k,String(v)));
+     $("dataStatus").textContent="Backup imported. Reload the page to refresh all sections.";
+   }catch(err){$("dataStatus").textContent="Could not import this file: "+err.message;}
+   e.target.value="";
+ });
+ $("clearSettings").addEventListener("click",()=>{
+   if(!confirm("Reset shared settings to their defaults? Other saved content will remain."))return;
+   LEILORASettings.reset();load();$("dataStatus").textContent="Settings reset.";
+ });
+ load();
+})();
+</script>
+</body>
+</html>
