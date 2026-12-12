@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5eb">
+  <title>Puzzle World · Play & Discover</title>
+  
+  
+  
+
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{--pw-red:#960F0F;--pw-sand:#E6C873;--pw-cream:#F5F5EB;--pw-blue:#96C3FF;--pw-navy:#000F6E;--pw-ink:#28253a;--pw-muted:#777486;--pw-paper:#fffefa;--pw-line:#e9e2d2;--pw-shadow:0 16px 45px rgba(65,45,40,.09)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pw-cream);color:var(--pw-ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.pw-shell{max-width:1240px;margin:auto;padding:0 34px;position:relative;overflow:hidden}
+.pw-topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(150,15,15,.12)}
+.pw-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--pw-ink);font-family:'Playfair Display',serif;font-size:21px;line-height:1}
+.pw-brand em{display:block;color:var(--pw-red);font-style:normal;font-size:15px;letter-spacing:3px;text-transform:uppercase;margin-top:4px}
+.pw-brand-mark{width:43px;height:43px;border-radius:15px;background:var(--pw-red);color:var(--pw-sand);display:grid;place-items:center;font-size:28px;box-shadow:4px 4px 0 var(--pw-sand);transform:rotate(-7deg)}
+.pw-top-actions{display:flex;align-items:center;gap:18px}.pw-date{font-size:12px;color:var(--pw-muted);font-weight:700;letter-spacing:.7px}
+.pw-icon-button{border:1px solid var(--pw-line);background:var(--pw-paper);color:var(--pw-red);width:40px;height:40px;border-radius:50%;font-size:20px}
+.pw-hero{margin:34px 0 48px;min-height:285px;border-radius:30px;background:var(--pw-red);color:#fff8e8;padding:42px 54px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--pw-shadow)}
+.pw-hero:before,.pw-hero:after{content:"";position:absolute;border:1px solid rgba(230,200,115,.3);border-radius:50%;width:300px;height:300px;right:7%;top:-190px}
+.pw-hero:after{width:410px;height:410px;right:-7%;top:130px}
+.pw-hero-copy{position:relative;z-index:2;max-width:590px}
+.pw-eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:800;color:var(--pw-red)}
+.pw-hero .pw-eyebrow{color:var(--pw-sand)}
+.pw-hero h1{font:800 clamp(36px,5vw,58px)/1.04 'Playfair Display',serif;margin:14px 0 12px;letter-spacing:-1.8px}
+.pw-hero h1 span{color:var(--pw-sand);font-style:italic}
+.pw-hero p{max-width:480px;color:#f5dfd0;line-height:1.7;font-size:14px}
+.pw-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.pw-hero-tags span{font-size:10px;padding:8px 11px;border:1px solid rgba(255,255,255,.25);border-radius:30px;color:#fff4dc}
+.pw-hero-art{width:280px;height:220px;position:relative;flex:none}
+.pw-art-sun{position:absolute;right:40px;top:-5px;font-size:86px;color:var(--pw-sand);transform:rotate(12deg)}
+.pw-art-card{position:absolute;background:#fff9e9;color:var(--pw-navy);border-radius:13px;padding:15px;font:700 22px 'Playfair Display',serif;box-shadow:8px 10px 0 rgba(0,0,0,.13)}
+.pw-art-card-one{right:95px;top:57px;transform:rotate(-11deg);width:110px;height:93px;text-align:center;font-size:29px;padding-top:29px}
+.pw-art-card-two{right:3px;top:95px;transform:rotate(9deg);font-size:17px;line-height:1.6;letter-spacing:5px}
+.pw-art-puzzle{position:absolute;left:20px;bottom:12px;color:var(--pw-sand);font-size:62px;transform:rotate(-20deg)}
+.pw-art-star{position:absolute;right:0;top:15px;color:#fff;font-size:25px}.pw-art-dot{position:absolute;left:75px;top:45px;width:13px;height:13px;background:var(--pw-blue);border-radius:50%}
+.pw-section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}.pw-section-heading h2{font:700 27px 'Playfair Display',serif;margin:7px 0 0}
+.pw-sticker{background:var(--pw-sand);color:#634b10;padding:8px 14px;border-radius:4px 13px 4px 13px;font-size:11px;font-weight:800;transform:rotate(3deg)}
+.pw-game-tabs{display:flex;gap:9px;padding:8px;background:#eae8dc;border-radius:17px;width:max-content;max-width:100%;margin-bottom:19px}
+.pw-tab{border:0;background:transparent;color:#6e6b77;border-radius:12px;padding:12px 19px;font-weight:700;font-size:13px;transition:.2s}
+.pw-tab span{font-size:17px;margin-right:6px}.pw-tab.is-active{background:var(--pw-paper);color:var(--pw-red);box-shadow:0 4px 14px rgba(50,35,25,.08)}
+.pw-game-panel{background:var(--pw-paper);border:1px solid #eee8d9;border-radius:25px;padding:30px;box-shadow:var(--pw-shadow);position:relative;overflow:hidden}
+.pw-game-panel:before{content:"";position:absolute;right:-34px;top:-40px;width:120px;height:120px;border:1px dashed rgba(150,15,15,.2);border-radius:50%}
+.pw-game-intro{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:23px;position:relative}
+.pw-game-kicker{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--pw-red)}
+.pw-game-intro h2{font:700 29px 'Playfair Display',serif;margin:7px 0 5px}.pw-game-intro p{color:var(--pw-muted);font-size:13px;margin:0;line-height:1.6}
+.pw-mini-flower{color:var(--pw-sand);font:24px sans-serif;margin-left:4px}
+.pw-level-sticker{background:#f6e9b9;color:#72540c;padding:9px 13px;border-radius:4px 14px 4px 14px;font-size:10px;font-weight:800;white-space:nowrap;transform:rotate(2deg)}
+.pw-blue-sticker{background:#e3efff;color:var(--pw-navy)}.pw-red-sticker{background:#f8e1dc;color:var(--pw-red)}
+.pw-sudoku-layout,.pw-word-layout,.pw-jigsaw-layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:25px;align-items:start}
+.pw-board-wrap,.pw-word-board-wrap,.pw-jigsaw-main{background:#faf8f1;border:1px solid #eee8d9;border-radius:18px;padding:17px}
+.pw-board-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--pw-muted);margin-bottom:13px;gap:10px}
+.pw-timer{font-variant-numeric:tabular-nums;color:var(--pw-red);font-size:13px}
+.pw-sudoku-board{width:min(100%,450px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(9,1fr);border:2px solid var(--pw-navy);background:#fff}
+.pw-sudoku-cell{min-width:0;min-height:0;border:0;border-right:1px solid #d8d8d0;border-bottom:1px solid #d8d8d0;background:#fff;color:var(--pw-navy);font-size:clamp(12px,2vw,20px);font-weight:600;display:grid;place-items:center;padding:0;position:relative}
+.pw-sudoku-cell:nth-child(3n){border-right:2px solid var(--pw-navy)}.pw-sudoku-cell:nth-child(9n){border-right:0}
+.pw-sudoku-cell:nth-child(n+19):nth-child(-n+27),.pw-sudoku-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--pw-navy)}
+.pw-sudoku-cell:nth-child(n+73){border-bottom:0}
+.pw-sudoku-cell.given{background:#f1eee4;color:#34334a;font-weight:800}.pw-sudoku-cell.selected{background:#dceaff!important;box-shadow:inset 0 0 0 2px var(--pw-blue)}
+.pw-sudoku-cell.peer{background:#f2f6fc}.pw-sudoku-cell.error{background:#ffe1dc!important;color:var(--pw-red)}
+.pw-sudoku-cell.same-number{background:#f7edc9}.pw-number-pad{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px auto 0}
+.pw-number-pad button{width:36px;height:36px;border:1px solid #e7dfce;border-radius:10px;background:#fff;color:var(--pw-navy);font-weight:800}.pw-number-pad button:hover{background:var(--pw-sand)}
+.pw-side-card{background:#f6f3e9;border:1px dashed #d9cda9;border-radius:17px;padding:19px}
+.pw-side-card h3{font:700 18px 'Playfair Display',serif;margin:0 0 17px}
+.pw-label{display:block;font-size:10px;font-weight:800;color:var(--pw-muted);margin-bottom:7px}
+.pw-select{width:100%;padding:10px 12px;border:1px solid #e0d8c5;border-radius:10px;background:#fffefa;color:var(--pw-ink);outline:none}
+.pw-select:focus{border-color:var(--pw-blue);box-shadow:0 0 0 3px #96c3ff40}
+.pw-stat-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e6dfcf;padding:12px 0;font-size:11px;color:var(--pw-muted)}.pw-stat-row b{color:var(--pw-ink);font-variant-numeric:tabular-nums}
+.pw-button-stack{display:grid;gap:8px;margin-top:16px}
+.pw-button{border:0;border-radius:11px;padding:11px 13px;font-size:11px;font-weight:800;transition:transform .15s,filter .15s}
+.pw-button:hover{transform:translateY(-1px);filter:brightness(.98)}.pw-button-primary{background:var(--pw-red);color:#fff8e8;box-shadow:0 4px 0 #6f0a0a}
+.pw-button-soft{background:#e4efff;color:var(--pw-navy)}.pw-button-plain{background:transparent;border:1px solid #ded5c1;color:#625c52}
+.pw-small-note{font-size:10px;line-height:1.6;color:#85818b;margin:13px 0 0}
+.pw-muted{font-size:11px;color:var(--pw-muted);margin:-8px 0 12px}
+.pw-word-board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:470px;margin:0 auto}
+.pw-letter{aspect-ratio:1;border:1px solid #e8e0ce;background:#fff;border-radius:7px;color:var(--pw-navy);font-weight:800;font-size:clamp(11px,2vw,17px);padding:0;user-select:none;touch-action:manipulation}
+.pw-letter.selected{background:#dbeaff;border-color:#80aee8}.pw-letter.found{background:#f6e8b5;border-color:#d8b95c;color:#6e4d05}
+.pw-word-list{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.pw-word-chip{padding:7px 9px;background:#fff;border:1px solid #e7dfce;border-radius:20px;font-size:10px;font-weight:800;color:#5d5a67}
+.pw-word-chip.found{text-decoration:line-through;background:#e7efdf;color:#587044;border-color:#c8d6bd}
+.pw-text-button{border:0;background:transparent;color:var(--pw-red);font-size:10px;font-weight:800}
+.pw-jigsaw-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.pw-upload-button{background:var(--pw-red);color:#fff8e8;padding:10px 13px;border-radius:10px;font-size:10px;font-weight:800;cursor:pointer}
+.pw-inline-label{margin:0}.pw-select-small{width:auto;min-width:90px;padding:8px;font-size:11px}.pw-button-small{padding:9px 12px}
+.pw-jigsaw-stage{background:#f0ede3;border:1px dashed #d4c9ad;border-radius:15px;padding:17px;display:grid;place-items:center;min-height:300px}
+.pw-jigsaw-board{width:min(100%,430px);aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--jigsaw-size,4),1fr);gap:3px;background:#d7cbb0;padding:5px;border-radius:8px}
+.pw-jigsaw-tile{border:0;border-radius:3px;background-color:#fff;background-repeat:no-repeat;min-width:0;min-height:0;cursor:grab;position:relative;outline:2px solid transparent;outline-offset:-2px}
+.pw-jigsaw-tile:focus,.pw-jigsaw-tile.is-picked{outline-color:var(--pw-red);z-index:1}
+.pw-jigsaw-tile.dragging{opacity:.45}.pw-jigsaw-tile.drag-over{outline-color:var(--pw-blue)}
+.pw-jigsaw-message{font-size:11px;color:var(--pw-muted);text-align:center;margin-top:10px}
+.pw-jigsaw-preview{height:100px;border-radius:12px;background:linear-gradient(135deg,#f5e7bd,#a9c9ed);display:grid;place-items:center;font-size:42px;color:var(--pw-red);margin-bottom:10px;background-size:cover;background-position:center}
+.pw-bottom-note{margin:27px 0 23px;background:#e6edfa;border-radius:17px;padding:18px 22px;display:flex;align-items:center;gap:14px;color:var(--pw-navy);position:relative;overflow:hidden}
+.pw-note-flower{font-size:27px;color:var(--pw-red)}.pw-bottom-note b{font:700 15px 'Playfair Display',serif}.pw-bottom-note p{font-size:10px;margin:4px 0 0;color:#596b91}.pw-note-spark{margin-left:auto;font-size:30px;color:#739bd2}
+.pw-footer{text-align:center;padding:15px 0 27px;color:#918c80;font-size:9px;font-weight:800;letter-spacing:2px}.pw-footer span{color:var(--pw-red);padding:0 5px}
+.pw-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#25243a;color:#fff;padding:12px 18px;border-radius:30px;font-size:12px;box-shadow:var(--pw-shadow);opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100% - 30px);text-align:center}
+.pw-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.pw-sudoku-layout,.pw-word-layout,.pw-jigsaw-layout{grid-template-columns:1fr}.pw-side-card{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.pw-side-card h3,.pw-side-card .pw-button-stack,.pw-side-card .pw-small-note,.pw-side-card .pw-word-list{grid-column:1/-1}.pw-side-card .pw-stat-row{align-self:end}}
+@media(max-width:600px){.pw-shell{padding:0 14px}.pw-topbar{height:67px}.pw-date{display:none}.pw-hero{padding:30px 25px;min-height:260px;margin:22px 0 35px}.pw-hero-art{position:absolute;right:-62px;bottom:-30px;opacity:.42;transform:scale(.8)}.pw-hero-copy{max-width:100%}.pw-hero h1{font-size:43px}.pw-hero p{max-width:300px}.pw-section-heading h2{font-size:22px}.pw-sticker{font-size:9px}.pw-game-tabs{width:100%;gap:3px}.pw-tab{flex:1;padding:11px 5px;font-size:11px}.pw-tab span{display:block;margin:0 0 3px}.pw-game-panel{padding:17px 12px;border-radius:18px}.pw-game-intro h2{font-size:25px}.pw-level-sticker{font-size:8px;padding:7px}.pw-board-wrap,.pw-word-board-wrap,.pw-jigsaw-main{padding:10px}.pw-number-pad{gap:4px}.pw-number-pad button{width:31px;height:33px}.pw-word-board{gap:3px}.pw-letter{border-radius:5px}.pw-side-card{padding:15px}.pw-jigsaw-stage{padding:9px;min-height:230px}.pw-bottom-note{padding:15px}.pw-note-spark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+  </style>
+</head>
+<body>
+  <div class="pw-shell">
+    <header class="pw-topbar">
+      <a class="pw-brand" href="index.html" aria-label="Back to home">
+        <span class="pw-brand-mark">✳</span>
+        <span><b>Puzzle</b><em>World</em></span>
+      </a>
+      <div class="pw-top-actions">
+        <span class="pw-date" id="pwDate"></span>
+        <button class="pw-icon-button" id="soundToggle" type="button" aria-pressed="false" title="Toggle sound">♫</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="pw-hero">
+        <div class="pw-hero-copy">
+          <span class="pw-eyebrow">A LITTLE SPACE FOR BIG IDEAS</span>
+          <h1>Play a little.<br><span>Think a lot.</span></h1>
+          <p>Give your mind a lovely challenge. Pick a game, take your time, and enjoy the little victories.</p>
+          <div class="pw-hero-tags"><span>✦ Daily play</span><span>✿ Three game worlds</span><span>♡ Just for fun</span></div>
+        </div>
+        <div class="pw-hero-art" aria-hidden="true">
+          <div class="pw-art-sun">✹</div><div class="pw-art-card pw-art-card-one">9 × 9</div>
+          <div class="pw-art-card pw-art-card-two">A B C<br>D E F</div>
+          <div class="pw-art-puzzle">✿</div><span class="pw-art-star">✦</span><span class="pw-art-dot"></span>
+        </div>
+      </section>
+
+      <section class="pw-section-heading">
+        <div><span class="pw-eyebrow">CHOOSE YOUR ADVENTURE</span><h2>What shall we play today?</h2></div>
+        <span class="pw-sticker">Pick one ✨</span>
+      </section>
+
+      <nav class="pw-game-tabs" aria-label="Choose a puzzle">
+        <button class="pw-tab is-active" data-game="sudoku" type="button"><span>▦</span> Sudoku</button>
+        <button class="pw-tab" data-game="wordsearch" type="button"><span>⌕</span> Word Search</button>
+        <button class="pw-tab" data-game="jigsaw" type="button"><span>▧</span> Jigsaw</button>
+      </nav>
+
+      <section class="pw-game-panel" id="sudokuPanel">
+        <div class="pw-game-intro">
+          <div><span class="pw-game-kicker">01 / LOGIC & NUMBERS</span><h2>Sudoku <span class="pw-mini-flower">✿</span></h2>
+          <p>Fill every row, column and little square with numbers from 1 to 9.</p></div>
+          <span class="pw-level-sticker">Brain workout</span>
+        </div>
+        <div class="pw-sudoku-layout">
+          <div class="pw-board-wrap">
+            <div class="pw-board-top"><span id="sudokuStatus">A fresh puzzle is waiting…</span><span class="pw-timer" id="sudokuTimer">00:00</span></div>
+            <div class="pw-sudoku-board" id="sudokuBoard" role="grid" aria-label="Sudoku board"></div>
+            <div class="pw-number-pad" id="numberPad" aria-label="Number pad"></div>
+          </div>
+          <aside class="pw-side-card">
+            <h3>Your challenge</h3>
+            <label class="pw-label" for="sudokuDifficulty">Difficulty</label>
+            <select id="sudokuDifficulty" class="pw-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+            <div class="pw-stat-row"><span>Hints used</span><b id="hintCount">0 / 3</b></div>
+            <div class="pw-stat-row"><span>Filled cells</span><b id="filledCount">0 / 81</b></div>
+            <div class="pw-button-stack">
+              <button class="pw-button pw-button-primary" id="newSudoku" type="button">↻ New puzzle</button>
+              <button class="pw-button pw-button-soft" id="sudokuHint" type="button">✧ Give me a hint</button>
+              <button class="pw-button pw-button-plain" id="checkSudoku" type="button">Check my board</button>
+            </div>
+            <p class="pw-small-note">Tip: select an empty square, then choose a number. You can also use your keyboard.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="pw-game-panel" id="wordsearchPanel" hidden>
+        <div class="pw-game-intro">
+          <div><span class="pw-game-kicker">02 / WORDS & OBSERVATION</span><h2>Word Search <span class="pw-mini-flower">✿</span></h2>
+          <p>Find the hidden words tucked inside the letter garden.</p></div>
+          <span class="pw-level-sticker pw-blue-sticker">Word garden</span>
+        </div>
+        <div class="pw-word-layout">
+          <div class="pw-word-board-wrap">
+            <div class="pw-board-top"><span id="wordStatus">Find all the words!</span><button class="pw-text-button" id="newWordSearch" type="button">New grid ↻</button></div>
+            <div class="pw-word-board" id="wordBoard" aria-label="Word search grid"></div>
+            <p class="pw-small-note">Click the first letter, then the last letter of a word. Words can go in 8 directions.</p>
+          </div>
+          <aside class="pw-side-card">
+            <h3>Word collection</h3>
+            <p class="pw-muted">Theme: <b id="wordTheme">Little joys</b></p>
+            <div class="pw-word-list" id="wordList"></div>
+            <div class="pw-button-stack"><button class="pw-button pw-button-primary" id="wordHint" type="button">✧ Reveal a word</button></div>
+            <p class="pw-small-note" id="wordProgress">0 of 8 found</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="pw-game-panel" id="jigsawPanel" hidden>
+        <div class="pw-game-intro">
+          <div><span class="pw-game-kicker">03 / PICTURES & PATIENCE</span><h2>Jigsaw Studio <span class="pw-mini-flower">✿</span></h2>
+          <p>Turn a picture into a little puzzle and put all its pieces back together.</p></div>
+          <span class="pw-level-sticker pw-red-sticker">Picture play</span>
+        </div>
+        <div class="pw-jigsaw-layout">
+          <div class="pw-jigsaw-main">
+            <div class="pw-jigsaw-toolbar">
+              <label class="pw-upload-button" for="jigsawUpload">＋ Choose your picture</label>
+              <input id="jigsawUpload" type="file" accept="image/*" hidden>
+              <label class="pw-label pw-inline-label" for="jigsawSize">Pieces</label>
+              <select id="jigsawSize" class="pw-select pw-select-small"><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option></select>
+              <button class="pw-button pw-button-soft pw-button-small" id="shuffleJigsaw" type="button">Shuffle ↻</button>
+            </div>
+            <div class="pw-jigsaw-stage">
+              <div class="pw-jigsaw-board" id="jigsawBoard" aria-label="Jigsaw puzzle board"></div>
+              <div class="pw-jigsaw-message" id="jigsawMessage">Choose a picture or play with the sample artwork.</div>
+            </div>
+            <p class="pw-small-note">Drag one tile onto another to swap them. On touch screens, tap two tiles to swap.</p>
+          </div>
+          <aside class="pw-side-card">
+            <h3>Studio notes</h3>
+            <div class="pw-jigsaw-preview" id="jigsawPreview">✿</div>
+            <div class="pw-stat-row"><span>Board size</span><b id="jigsawCount">4 × 4</b></div>
+            <div class="pw-stat-row"><span>Moves</span><b id="jigsawMoves">0</b></div>
+            <div class="pw-button-stack"><button class="pw-button pw-button-primary" id="showJigsawPreview" type="button">Peek at picture</button><button class="pw-button pw-button-plain" id="resetJigsaw" type="button">Start over</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="pw-bottom-note">
+        <span class="pw-note-flower">✿</span><div><b>Little by little, piece by piece.</b><p>Your progress stays on this browser, so you can come back to your games later.</p></div><span class="pw-note-spark">✦</span>
+      </section>
+    </main>
+    <footer class="pw-footer">PUZZLE WORLD <span>·</span> made for curious minds</footer>
+  </div>
+  <div class="pw-toast" id="pwToast" role="status" aria-live="polite"></div>
+
+
+  <script>
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const STORAGE_KEY = "puzzle-world-progress-v1";
+
+  const state = {
+    sound: false,
+    activeGame: "sudoku",
+    progress: loadProgress()
+  };
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch { return {}; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); }
+    catch (error) { console.warn("Could not save puzzle progress:", error); }
+  }
+  function toast(message) {
+    const node = $("#pwToast");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => node.classList.remove("show"), 2400);
+  }
+  function setDate() {
+    const node = $("#pwDate");
+    if (node) node.textContent = new Intl.DateTimeFormat(undefined, { weekday:"short", day:"numeric", month:"long", year:"numeric" }).format(new Date());
+  }
+  function setActiveGame(game) {
+    state.activeGame = game;
+    $$(".pw-tab").forEach(button => button.classList.toggle("is-active", button.dataset.game === game));
+    ["sudoku","wordsearch","jigsaw"].forEach(name => {
+      const panel = $(`#${name}Panel`);
+      if (panel) panel.hidden = name !== game;
+    });
+  }
+  function bindTabs() {
+    $$(".pw-tab").forEach(button => button.addEventListener("click", () => setActiveGame(button.dataset.game)));
+  }
+  function bindSound() {
+    const button = $("#soundToggle");
+    button?.addEventListener("click", () => {
+      state.sound = !state.sound;
+      button.setAttribute("aria-pressed", String(state.sound));
+      button.textContent = state.sound ? "♫" : "♪";
+      toast(state.sound ? "Sound preference on. Game sounds are not included in this version." : "Sound preference off.");
+    });
+  }
+  function recordWin(game) {
+    state.progress[game] = state.progress[game] || { wins: 0 };
+    state.progress[game].wins += 1;
+    state.progress[game].lastPlayed = new Date().toISOString();
+    saveProgress();
+  }
+
+  window.PuzzleWorld = { $, $$, toast, saveProgress, recordWin, getProgress: () => state.progress };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setDate();
+    bindTabs();
+    bindSound();
+    setActiveGame("sudoku");
+  });
+})();
+
+  </script>
+
+  <script>
+(() => {
+  "use strict";
+  const { $, $$, toast, recordWin } = window.PuzzleWorld;
+  if (!$ || !$("#sudokuBoard")) return;
+
+  const boardNode = $("#sudokuBoard");
+  const numberPad = $("#numberPad");
+  const difficulty = $("#sudokuDifficulty");
+  const timerNode = $("#sudokuTimer");
+  const statusNode = $("#sudokuStatus");
+  const hintNode = $("#hintCount");
+  const filledNode = $("#filledCount");
+
+  let solution = [], puzzle = [], values = [], selected = -1, hints = 0, seconds = 0, timer = null, completed = false;
+
+  function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+  function valid(grid, row, col, number) {
+    for (let i = 0; i < 9; i++) {
+      if (grid[row][i] === number || grid[i][col] === number) return false;
+      const boxRow = 3 * Math.floor(row / 3) + Math.floor(i / 3);
+      const boxCol = 3 * Math.floor(col / 3) + i % 3;
+      if (grid[boxRow][boxCol] === number) return false;
+    }
+    return true;
+  }
+  function fillGrid(grid) {
+    for (let row = 0; row < 9; row++) {
+      for (let col = 0; col < 9; col++) {
+        if (grid[row][col] !== 0) continue;
+        for (const number of shuffle([1,2,3,4,5,6,7,8,9])) {
+          if (!valid(grid, row, col, number)) continue;
+          grid[row][col] = number;
+          if (fillGrid(grid)) return true;
+          grid[row][col] = 0;
+        }
+        return false;
+      }
+    }
+    return true;
+  }
+  function generate() {
+    const grid = Array.from({length:9}, () => Array(9).fill(0));
+    fillGrid(grid);
+    return grid;
+  }
+  function newGame() {
+    const generated = generate();
+    solution = generated.map(row => row.slice());
+    puzzle = generated.map(row => row.slice());
+    const blanks = { easy: 34, medium: 46, hard: 54 }[difficulty.value] || 46;
+    let removed = 0;
+    while (removed < blanks) {
+      const index = Math.floor(Math.random() * 81);
+      const r = Math.floor(index / 9), c = index % 9;
+      if (puzzle[r][c] !== 0) { puzzle[r][c] = 0; removed++; }
+    }
+    values = puzzle.flat();
+    selected = -1;
+    hints = 0;
+    seconds = 0;
+    completed = false;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!completed) {
+        seconds++;
+        timerNode.textContent = formatTime(seconds);
+      }
+    }, 1000);
+    statusNode.textContent = "A fresh puzzle is waiting…";
+    render();
+  }
+  function formatTime(value) {
+    return `${String(Math.floor(value / 60)).padStart(2,"0")}:${String(value % 60).padStart(2,"0")}`;
+  }
+  function render() {
+    boardNode.innerHTML = "";
+    const selectedValue = selected >= 0 ? values[selected] : 0;
+    for (let i = 0; i < 81; i++) {
+      const row = Math.floor(i / 9), col = i % 9, value = values[i];
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "pw-sudoku-cell";
+      cell.setAttribute("role","gridcell");
+      cell.setAttribute("aria-label", `Row ${row+1}, column ${col+1}${value ? `, ${value}` : ", empty"}`);
+      if (puzzle[row][col] !== 0) cell.classList.add("given");
+      if (i === selected) cell.classList.add("selected");
+      if (selected >= 0) {
+        const sr = Math.floor(selected / 9), sc = selected % 9;
+        if (row === sr || col === sc || (Math.floor(row/3) === Math.floor(sr/3) && Math.floor(col/3) === Math.floor(sc/3))) cell.classList.add("peer");
+      }
+      if (selectedValue && value === selectedValue) cell.classList.add("same-number");
+      cell.textContent = value || "";
+      cell.addEventListener("click", () => { selected = i; render(); });
+      boardNode.appendChild(cell);
+    }
+    numberPad.innerHTML = "";
+    for (let n = 1; n <= 9; n++) {
+      const button = document.createElement("button");
+      button.type = "button"; button.textContent = n; button.addEventListener("click", () => enterNumber(n));
+      numberPad.appendChild(button);
+    }
+    const erase = document.createElement("button");
+    erase.type = "button"; erase.textContent = "×"; erase.title = "Erase"; erase.addEventListener("click", () => enterNumber(0));
+    numberPad.appendChild(erase);
+    filledNode.textContent = `${values.filter(Boolean).length} / 81`;
+    hintNode.textContent = `${hints} / 3`;
+  }
+  function enterNumber(number) {
+    if (selected < 0) { toast("Select an empty square first."); return; }
+    const row = Math.floor(selected / 9), col = selected % 9;
+    if (puzzle[row][col] !== 0) { toast("That number is part of the puzzle."); return; }
+    if (completed) return;
+    values[selected] = number;
+    render();
+    if (values.every(Boolean) && values.every((value, index) => value === solution.flat()[index])) win();
+  }
+  function checkBoard() {
+    const cells = $$(".pw-sudoku-cell", boardNode);
+    let errors = 0;
+    values.forEach((value, index) => {
+      const row = Math.floor(index / 9), col = index % 9;
+      if (value && value !== solution[row][col]) { cells[index]?.classList.add("error"); errors++; }
+    });
+    if (errors) { statusNode.textContent = `${errors} incorrect ${errors === 1 ? "entry" : "entries"} — keep trying!`; toast("Some numbers need another look."); }
+    else if (values.every(Boolean)) win();
+    else { statusNode.textContent = "So far, so good. Keep going!"; toast("No mistakes found in the filled cells."); }
+  }
+  function giveHint() {
+    if (hints >= 3) { toast("You have used all 3 hints for this puzzle."); return; }
+    const candidates = values.map((v,i) => v === 0 ? i : -1).filter(i => i >= 0);
+    if (!candidates.length) { toast("There are no empty squares."); return; }
+    let index = selected >= 0 && values[selected] === 0 ? selected : candidates[Math.floor(Math.random()*candidates.length)];
+    values[index] = solution[Math.floor(index/9)][index%9];
+    selected = index; hints++; render();
+    statusNode.textContent = "A little hint, just for you ✧";
+    if (values.every(Boolean) && values.every((v,i)=>v===solution.flat()[i])) win();
+  }
+  function win() {
+    if (completed) return;
+    completed = true; clearInterval(timer);
+    statusNode.textContent = `Puzzle complete! Lovely work · ${formatTime(seconds)}`;
+    recordWin("sudoku");
+    toast("You solved the Sudoku! ✨");
+  }
+  document.addEventListener("keydown", event => {
+    if (selected < 0 || !/^[1-9]$/.test(event.key) && event.key !== "Backspace" && event.key !== "Delete") return;
+    event.preventDefault();
+    enterNumber(event.key === "Backspace" || event.key === "Delete" ? 0 : Number(event.key));
+  });
+  $("#newSudoku").addEventListener("click", newGame);
+  $("#sudokuHint").addEventListener("click", giveHint);
+  $("#checkSudoku").addEventListener("click", checkBoard);
+  difficulty.addEventListener("change", newGame);
+  newGame();
+})();
+
+  </script>
+
+  <script>
+
+(() => {
+  "use strict";
+
+  const { $, toast, recordWin } = window.PuzzleWorld;
+  if (!$ || !$("#wordBoard")) return;
+
+  const SIZE = 10;
+
+  const THEMES = [
+    {
+      name: "Little joys",
+      words: ["SUNSHINE", "FLOWERS", "SMILE", "FRIEND", "COFFEE", "RAINBOW", "MUSIC", "GARDEN"]
+    },
+    {
+      name: "Nature walk",
+      words: ["FOREST", "RIVER", "LEAVES", "CLOUD", "BLOSSOM", "OCEAN", "BREEZE", "SUNSET"]
+    },
+    {
+      name: "Creative mind",
+      words: ["DRAWING", "JOURNAL", "DESIGN", "STICKER", "POETRY", "COLLAGE", "IDEAS", "COLOR"]
+    }
+  ];
+
+  const directions = [
+    [0,1], [1,0], [0,-1], [-1,0],
+    [1,1], [1,-1], [-1,1], [-1,-1]
+  ];
+
+  let grid = [];
+  let placed = [];
+  let found = new Set();
+  let currentTheme;
+  let first = null;
+  let pointerStart = null;
+  let pointerEnd = null;
+  let dragging = false;
+  let moved = false;
+
+  const board = $("#wordBoard");
+
+  function randomLetter() {
+    return String.fromCharCode(65 + Math.floor(Math.random() * 26));
+  }
+
+  function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+  }
+
+  function build() {
+    currentTheme = THEMES[Math.floor(Math.random() * THEMES.length)];
+
+    grid = Array.from(
+      { length: SIZE },
+      () => Array(SIZE).fill("")
+    );
+
+    placed = [];
+    found.clear();
+    first = null;
+
+    const words = [...currentTheme.words].sort(
+      (a, b) => b.length - a.length
+    );
+
+    words.forEach(word => {
+      let success = false;
+
+      for (let attempt = 0; attempt < 300 && !success; attempt++) {
+        const [dr, dc] =
+          directions[Math.floor(Math.random() * directions.length)];
+
+        const r = Math.floor(Math.random() * SIZE);
+        const c = Math.floor(Math.random() * SIZE);
+
+        const endR = r + dr * (word.length - 1);
+        const endC = c + dc * (word.length - 1);
+
+        if (
+          endR < 0 || endR >= SIZE ||
+          endC < 0 || endC >= SIZE
+        ) continue;
+
+        let fits = true;
+
+        for (let i = 0; i < word.length; i++) {
+          const existing = grid[r + dr * i][c + dc * i];
+
+          if (existing && existing !== word[i]) {
+            fits = false;
+            break;
+          }
+        }
+
+        if (!fits) continue;
+
+        const cells = [];
+
+        for (let i = 0; i < word.length; i++) {
+          const rr = r + dr * i;
+          const cc = c + dc * i;
+
+          grid[rr][cc] = word[i];
+          cells.push(`${rr},${cc}`);
+        }
+
+        placed.push({ word, cells });
+        success = true;
+      }
+    });
+
+    grid = grid.map(row =>
+      row.map(letter => letter || randomLetter())
+    );
+
+    $("#wordTheme").textContent = currentTheme.name;
+    $("#wordStatus").textContent = "Find all the words!";
+
+    render();
+  }
+
+  function render() {
+    board.innerHTML = "";
+
+    $("#wordList").innerHTML = "";
+
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const cell = document.createElement("button");
+
+        cell.type = "button";
+        cell.className = "pw-letter";
+        cell.textContent = grid[r][c];
+
+        cell.dataset.row = r;
+        cell.dataset.col = c;
+
+        cell.addEventListener("pointerdown", event => {
+          event.preventDefault();
+
+          const position = { r, c };
+
+          if (!first) {
+            pointerStart = position;
+            pointerEnd = position;
+            dragging = true;
+            moved = false;
+          } else {
+            pointerStart = first;
+            pointerEnd = position;
+            dragging = true;
+            moved = false;
+          }
+
+          markSelection(makeLine(pointerStart, pointerEnd));
+        });
+
+        cell.addEventListener("pointerenter", () => {
+          if (!dragging || !pointerStart) return;
+
+          pointerEnd = { r, c };
+          moved = true;
+
+          markSelection(makeLine(pointerStart, pointerEnd));
+        });
+
+        cell.addEventListener("click", event => {
+          event.preventDefault();
+        });
+
+        board.appendChild(cell);
+      }
+    }
+
+    currentTheme.words.forEach(word => {
+      const chip = document.createElement("span");
+
+      chip.className = "pw-word-chip";
+      chip.textContent = word;
+      chip.dataset.word = word;
+
+      if (found.has(word)) {
+        chip.classList.add("found");
+      }
+
+      $("#wordList").appendChild(chip);
+    });
+
+    updateProgress();
+  }
+
+  function makeLine(start, end) {
+    if (!start || !end) return [];
+
+    const dr = Math.sign(end.r - start.r);
+    const dc = Math.sign(end.c - start.c);
+
+    const distance = Math.max(
+      Math.abs(end.r - start.r),
+      Math.abs(end.c - start.c)
+    );
+
+    if (
+      dr !== 0 && dc !== 0 &&
+      Math.abs(end.r - start.r) !== Math.abs(end.c - start.c)
+    ) return [];
+
+    return Array.from({ length: distance + 1 }, (_, i) =>
+      `${start.r + dr * i},${start.c + dc * i}`
+    );
+  }
+
+  function markSelection(cells) {
+    board.querySelectorAll(".pw-letter").forEach(cell => {
+      cell.classList.remove("selected");
+    });
+
+    cells.forEach(key => {
+      const [r, c] = key.split(",").map(Number);
+
+      const cell = board.querySelector(
+        `.pw-letter[data-row="${r}"][data-col="${c}"]`
+      );
+
+      if (cell && !cell.classList.contains("found")) {
+        cell.classList.add("selected");
+      }
+    });
+  }
+
+  function finishSelection() {
+    if (!dragging || !pointerStart || !pointerEnd) return;
+
+    dragging = false;
+
+    const cells = makeLine(pointerStart, pointerEnd);
+
+    if (cells.length > 1) {
+      checkWord(cells);
+      first = null;
+    } else if (!first) {
+      first = pointerStart;
+      markSelection([`${first.r},${first.c}`]);
+    } else {
+      const second = pointerEnd;
+      checkWord(makeLine(first, second));
+      first = null;
+    }
+
+    pointerStart = null;
+    pointerEnd = null;
+  }
+
+  function checkWord(cells) {
+    if (!cells.length) {
+      clearSelection();
+      return;
+    }
+
+    const match = placed.find(item =>
+      !found.has(item.word) &&
+      (
+        sameCells(item.cells, cells) ||
+        sameCells(item.cells, [...cells].reverse())
+      )
+    );
+
+    if (!match) {
+      clearSelection();
+      toast("Not a hidden word. Try another line!");
+      return;
+    }
+
+    found.add(match.word);
+
+    match.cells.forEach(key => {
+      const [r, c] = key.split(",").map(Number);
+
+      const cell = board.querySelector(
+        `.pw-letter[data-row="${r}"][data-col="${c}"]`
+      );
+
+      cell?.classList.remove("selected");
+      cell?.classList.add("found");
+    });
+
+    const chip = $("#wordList").querySelector(
+      `[data-word="${match.word}"]`
+    );
+
+    chip?.classList.add("found");
+
+    updateProgress();
+
+    toast(`Great! You found ${match.word}! ✨`);
+
+    if (found.size === placed.length) {
+      $("#wordStatus").textContent = "All words found! Brilliant! 🌼";
+      recordWin("wordsearch");
+      toast("Word Search completed! 🎉");
+    }
+  }
+
+  function sameCells(a, b) {
+    return (
+      a.length === b.length &&
+      a.every((value, index) => value === b[index])
+    );
+  }
+
+  function clearSelection() {
+    board.querySelectorAll(".pw-letter").forEach(cell => {
+      cell.classList.remove("selected");
+    });
+  }
+
+  function updateProgress() {
+    $("#wordProgress").textContent =
+      `${found.size} of ${placed.length} found`;
+  }
+
+  function hint() {
+    const remaining = placed.filter(
+      item => !found.has(item.word)
+    );
+
+    if (!remaining.length) {
+      toast("You found every word!");
+      return;
+    }
+
+    const target = remaining[
+      Math.floor(Math.random() * remaining.length)
+    ];
+
+    toast(`Look for: ${target.word}`);
+    markSelection([target.cells[0]]);
+  }
+
+  document.addEventListener("pointerup", finishSelection);
+
+  $("#newWordSearch").addEventListener("click", build);
+  $("#wordHint").addEventListener("click", hint);
+
+  build();
+})();
+
+  </script>
+
+  <script>
+(() => {
+  "use strict";
+  const { $, toast, recordWin } = window.PuzzleWorld;
+  if (!$ || !$("#jigsawBoard")) return;
+
+  const board = $("#jigsawBoard");
+  const sizeSelect = $("#jigsawSize");
+  let size = Number(sizeSelect.value), order = [], selected = null, moves = 0, imageURL = null, previewOn = false;
+  const sampleSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f5d98c"/><stop offset="1" stop-color="#94bce9"/></linearGradient></defs><rect width="600" height="600" fill="url(#g)"/><circle cx="300" cy="260" r="150" fill="#fff4d8"/><circle cx="300" cy="260" r="105" fill="#960f0f"/><path d="M250 290 Q300 180 350 290 Q300 360 250 290" fill="#e6c873"/><path d="M120 470 Q300 350 480 470" fill="none" stroke="#000f6e" stroke-width="22" stroke-linecap="round"/><g fill="#fff"><circle cx="110" cy="120" r="13"/><circle cx="480" cy="130" r="18"/><circle cx="470" cy="370" r="10"/></g><text x="300" y="550" font-size="42" text-anchor="middle" fill="#000f6e" font-family="serif">little joys</text></svg>`;
+  const sampleURL = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sampleSVG)}`;
+  let activeImage = sampleURL;
+
+  function shuffleArray(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
+  function startGame(){
+    size=Number(sizeSelect.value);order=shuffleArray(Array.from({length:size*size},(_,i)=>i));moves=0;selected=null;previewOn=false;
+    $("#jigsawCount").textContent=`${size} × ${size}`;$("#jigsawMoves").textContent="0";
+    board.style.setProperty("--jigsaw-size",size);
+    render();
+    $("#jigsawMessage").textContent="Drag one tile onto another to swap them.";
+    updatePreview();
+  }
+  function tileStyle(index){
+    const row=Math.floor(index/size),col=index%size;
+    return `background-image:url("${activeImage}");background-size:${size*100}% ${size*100}%;background-position:${size===1?0:col/(size-1)*100}% ${size===1?0:row/(size-1)*100}%;`;
+  }
+  function render(){
+    board.innerHTML="";
+    order.forEach((pieceIndex,position)=>{
+      const tile=document.createElement("button");
+      tile.type="button";tile.className="pw-jigsaw-tile";tile.style.cssText=tileStyle(pieceIndex);
+      tile.draggable=true;tile.dataset.position=position;tile.setAttribute("aria-label",`Puzzle tile ${position+1}`);
+      tile.addEventListener("click",()=>tapTile(position));
+      tile.addEventListener("dragstart",event=>{event.dataTransfer.setData("text/plain",String(position));tile.classList.add("dragging");});
+      tile.addEventListener("dragend",()=>tile.classList.remove("dragging"));
+      tile.addEventListener("dragover",event=>{event.preventDefault();tile.classList.add("drag-over");});
+      tile.addEventListener("dragleave",()=>tile.classList.remove("drag-over"));
+      tile.addEventListener("drop",event=>{event.preventDefault();tile.classList.remove("drag-over");const from=Number(event.dataTransfer.getData("text/plain"));swap(from,position);});
+      board.appendChild(tile);
+    });
+  }
+  function tapTile(position){
+    if(selected===null){selected=position;render();board.children[position]?.classList.add("is-picked");return;}
+    if(selected===position){selected=null;render();return;}
+    swap(selected,position);selected=null;
+  }
+  function swap(a,b){
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a===b)return;
+    [order[a],order[b]]=[order[b],order[a]];moves++;$("#jigsawMoves").textContent=String(moves);selected=null;render();
+    if(order.every((value,index)=>value===index)){ $("#jigsawMessage").textContent=`Picture complete in ${moves} moves!`;toast("You put the picture back together! ✨");recordWin("jigsaw");}
+  }
+  function updatePreview(){
+    const preview=$("#jigsawPreview");
+    preview.style.backgroundImage=`url("${activeImage}")`;
+    preview.textContent="";
+    preview.style.backgroundSize="cover";
+  }
+  $("#shuffleJigsaw").addEventListener("click",startGame);
+  $("#resetJigsaw").addEventListener("click",startGame);
+  sizeSelect.addEventListener("change",startGame);
+  $("#showJigsawPreview").addEventListener("click",()=>{
+    previewOn=!previewOn;
+    const button=$("#showJigsawPreview");
+    if(previewOn){$("#jigsawMessage").textContent="Picture preview is shown in the side card.";button.textContent="Hide preview";}
+    else{$("#jigsawMessage").textContent="Keep going — you can do it!";button.textContent="Peek at picture";}
+    $("#jigsawPreview").style.opacity=previewOn?"1":".65";
+  });
+  $("#jigsawUpload").addEventListener("change",event=>{
+    const file=event.target.files?.[0];if(!file)return;
+    if(!file.type.startsWith("image/")){toast("Please choose an image file.");return;}
+    if(file.size>8*1024*1024){toast("Please choose an image smaller than 8 MB.");event.target.value="";return;}
+    const reader=new FileReader();
+    reader.onload=()=>{activeImage=reader.result;updatePreview();startGame();toast("Your picture is ready. Puzzle shuffled!");};
+    reader.onerror=()=>toast("Could not read that picture. Try another one.");
+    reader.readAsDataURL(file);
+  });
+  startGame();
+})();
+
+  </script>
+
+</body>
+</html>
