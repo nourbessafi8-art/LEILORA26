@@ -1,0 +1,28 @@
+LEILORA PWA — تعليمات التركيب
+================================
+
+أضيفت ملفات PWA إلى نسخة مشروع LEILORA دون تغيير تصميم الأقسام أو وظائفها:
+- manifest.webmanifest
+- service-worker.js
+- icons/icon-192.png
+- icons/icon-512.png
+- icons/icon-maskable-512.png
+
+كما أضيف رابط manifest وتسجيل Service Worker إلى كل صفحة HTML غير فارغة.
+
+التركيب:
+1) احتفظي بنسخة احتياطية من مجلد مشروعك الحالي.
+2) فكّي ضغط LEILORA_PWA_Package.zip.
+3) افتحي المجلد الموجود داخله (merry christmas) في VS Code.
+4) اختبري index.html عبر Live Server أولاً. ملاحظة: تسجيل Service Worker يعمل على HTTPS أو localhost، ولا يعمل عادةً عند فتح الملف مباشرة بصيغة file://.
+5) بعد التأكد من ملفات الصفحة، ارفعي محتويات مجلد المشروع إلى مستودع GitHub المرتبط بخدمة Render، مع الحفاظ على نفس ترتيب المجلدات.
+6) انتظري في Render حتى يظهر آخر Deploy بحالة Live.
+7) افتحي رابط HTTPS على هاتف Android باستخدام Chrome. من قائمة ⋮ اختاري Install app أو Add to Home screen (قد تختلف التسمية حسب إصدار Chrome والهاتف).
+8) بعد التثبيت، افتحي LEILORA من أيقونتها وجربي التنقل بين كل الأقسام.
+
+ملاحظات:
+- هذه مرحلة PWA التمهيدية، وليست ملف Google Play AAB بعد.
+- لا تحذفي الخدمة الحالية في Render ولا تغيّري رابط الموقع.
+- Service Worker يستخدم Network-first حتى لا يحبس النسخة القديمة بعد تحديث Render؛ عند انقطاع الإنترنت قد يعرض الصفحة المحفوظة أو الرئيسية.
+- ملفا login.html وsignup.html في النسخة التي استلمتها فارغان (0 بايت)، ولذلك لم يتم إضافة وظائف أو محتوى لهما.
+- لم يتم إنشاء ملف assetlinks.json بعد؛ نحتاجه في مرحلة ربط تطبيق Android/TWA بعد إعداد package ID وشهادة التوقيع.
