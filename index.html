@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEILORA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#61140E">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{
@@ -142,4 +146,12 @@ $('manageModal').addEventListener('click',e=>{if(e.target===$('manageModal'))$('
 renderCalendar();updateDate();applyPrefs();setInterval(updateDate,30000);
 </script>
 <script src="global-settings.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
 </body></html>

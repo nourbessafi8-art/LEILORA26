@@ -1,12 +1,12 @@
 /* LEILORA PWA service worker — network-first to keep published updates fresh. */
-const CACHE_NAME = "leilora-pwa-v1";
+const CACHE_NAME = "leilora-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
   "./navigation.js",
   "./global-settings.js"
 ];
