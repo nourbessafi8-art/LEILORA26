@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#61140E">
+  <title>My Profile · LEILORA</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--burgundy:#61140e;--crimson:#850611;--cream:#f5eadb;--paper:#fffaf2;--rose:#bd8178;--ink:#43251f;--muted:#92766a;--gold:#c6a45c;--line:#e7d9c8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(circle at 10% 8%,#e6c59877,transparent 27%),radial-gradient(circle at 92% 88%,#bd817855,transparent 30%),linear-gradient(135deg,#efe0ca,#f8f0e4 48%,#e8d9c8);font-family:'DM Sans',sans-serif;color:var(--ink)}
+    .wrap{width:min(100%,850px);margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--burgundy)}.brand img{width:44px;height:44px;border-radius:14px;object-fit:cover}.brand strong{display:block;font:700 21px 'Playfair Display',serif}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.7px;text-transform:uppercase}.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fffaf2;color:var(--burgundy);font-weight:700;text-decoration:none;font-size:12px;cursor:pointer}
+    .card{background:#fffaf2ed;border:1px solid #fff;border-radius:27px;padding:clamp(22px,5vw,38px);box-shadow:0 22px 65px #55301c18;position:relative;overflow:hidden}.card:before{content:'✦  ✧  ✦';position:absolute;right:22px;top:17px;color:var(--gold);letter-spacing:8px}.heading{margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--crimson);text-transform:uppercase}.heading h1{font:700 clamp(30px,5vw,40px) 'Playfair Display',serif;color:var(--burgundy);margin:8px 0}.heading p{font-size:13px;line-height:1.6;color:var(--muted);margin:0;max-width:560px}
+    .profile-head{display:flex;align-items:center;gap:18px;padding:18px;border:1px solid var(--line);border-radius:19px;background:#f8efe3;margin-bottom:25px}.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#61140e,#a76454);display:grid;place-items:center;color:#fff5e8;font:700 28px 'Playfair Display',serif;overflow:hidden;flex:none;border:3px solid #fff;box-shadow:0 4px 15px #61140e20}.avatar img{width:100%;height:100%;object-fit:cover}.profile-summary strong{display:block;font:700 19px 'Playfair Display',serif;color:var(--burgundy)}.profile-summary span{display:block;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.field{margin-bottom:16px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:800;margin:0 0 7px;color:#68483d}input,textarea{width:100%;border:1px solid #e4d5c3;background:#fffdf8;border-radius:13px;padding:13px 14px;color:var(--ink);font:14px 'DM Sans',sans-serif;outline:none}input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #bd817822}input[readonly]{background:#f2eadf;color:#92766a}textarea{min-height:105px;resize:vertical;line-height:1.5}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:6px 0 0}.count{text-align:right;font-size:10px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.primary{border:0;border-radius:13px;padding:13px 19px;background:linear-gradient(110deg,var(--burgundy),var(--crimson));color:#fff5e8;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #43100c}.primary:disabled{opacity:.6;cursor:wait}.message{display:none;margin-top:17px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.55}.message.show{display:block}.message.error{background:#f8e3df;color:#8a2017}.message.success{background:#e7efdf;color:#3f673c}.footnote{margin-top:20px;color:var(--muted);font-size:10px;line-height:1.6}.danger{margin-left:auto;color:#8a2017;background:#fff5f1;border-color:#efcfc8}
+    @media(max-width:600px){body{padding:14px 10px}.top{align-items:flex-start}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.profile-head{padding:13px}.avatar{width:65px;height:65px}.danger{margin-left:0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><img src="./icon-192.png" alt="LEILORA"><span><strong>LEILORA</strong><small>A Universe of Ideas</small></span></a>
+      <a class="pill" href="index.html">← Back to home</a>
+    </header>
+    <main class="card">
+      <div class="heading"><span class="eyebrow">YOUR LITTLE CORNER</span><h1>My Profile</h1><p>Make your LEILORA profile feel like yours. Your profile details are saved securely with your signed-in account.</p></div>
+      <section class="profile-head" aria-live="polite">
+        <div class="avatar" id="profileAvatar">L</div>
+        <div class="profile-summary"><strong id="summaryName">Your profile</strong><span id="summaryEmail">Loading account…</span></div>
+      </section>
+      <form id="profileForm" novalidate>
+        <div class="grid">
+          <div class="field"><label for="displayName">Display name</label><input id="displayName" name="displayName" type="text" minlength="2" maxlength="60" required placeholder="Your name"></div>
+          <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" maxlength="30" autocomplete="username" placeholder="yourname"><p class="hint">3–30 characters: letters, numbers, dots, dashes or underscores. Usernames are not unique yet.</p></div>
+          <div class="field"><label for="dateOfBirth">Date of birth <span aria-hidden="true">(optional)</span></label><input id="dateOfBirth" name="dateOfBirth" type="date" autocomplete="bday"><p class="hint">Optional. This date is stored with your account and is not displayed on your public profile.</p></div>
+          <div class="field full"><label for="bio">Bio</label><textarea id="bio" name="bio" maxlength="160" placeholder="A few words about you…"></textarea><div class="count"><span id="bioCount">0</span>/160</div></div>
+          <div class="field full"><label for="avatarUrl">Profile picture URL (optional)</label><input id="avatarUrl" name="avatarUrl" type="url" inputmode="url" placeholder="https://example.com/photo.jpg"><p class="hint">For now, use a direct image link. Uploading a photo from your device will be added with Supabase Storage later.</p></div>
+        </div>
+        <div class="actions"><button class="primary" id="saveProfileButton" type="submit">Save profile ✧</button><a class="pill" href="index.html">Cancel</a><button class="pill danger" id="logoutButton" type="button">Log out</button></div>
+      </form>
+      <div class="message" id="formMessage" role="status" aria-live="polite"></div>
+      <p class="footnote">Your email address is managed by Supabase Authentication and is shown as read-only here. Your profile details are stored in your account metadata. Do not place passwords or private information in your bio.</p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./auth.js"></script>
+  <script src="./profile.js"></script>
+</body>
+</html>

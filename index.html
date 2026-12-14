@@ -62,7 +62,7 @@ main{min-width:0}.welcome{position:relative;overflow:hidden;border-radius:26px;p
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="logo"><img src="./icon-192.png?v=3" alt="LEILORA logo"></div><div><h1>LEILORA</h1><p>A bright place for all your little worlds</p></div></div>
- <div class="top-actions"><button class="pill" id="customizeBtn">✧ Customize</button><button class="pill" id="dateJump">◷ Today</button></div>
+ <div class="top-actions"><div id="homeAccount" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="pill" href="login.html">Log in</a><a class="pill" href="signup.html">Create account</a></div><button class="pill" id="customizeBtn">✧ Customize</button><button class="pill" id="dateJump">◷ Today</button></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
@@ -146,6 +146,8 @@ $('manageModal').addEventListener('click',e=>{if(e.target===$('manageModal'))$('
 renderCalendar();updateDate();applyPrefs();setInterval(updateDate,30000);
 </script>
 <script src="global-settings.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./auth.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
